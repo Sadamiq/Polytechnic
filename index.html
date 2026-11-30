@@ -273,7 +273,6 @@
             font-weight: 700;
         }
 
-        /* السجل اليومي للمادة */
         .timeline-item {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
@@ -363,6 +362,19 @@
 
         .btn-danger:hover { background: var(--danger); color: white; }
 
+        .publish-banner {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid var(--success);
+            border-radius: 18px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
         .overlay-modal {
             position: fixed;
             inset: 0;
@@ -413,7 +425,7 @@
 
     <header>
         <div class="logo" onclick="goStages()">
-            <span class="logo-dot"></span>
+            <span class="logo-dot" id="syncDot" title="متصل بملف data.json"></span>
             <span>بوابة قسم الطاقة المتجددة</span>
         </div>
         <div class="header-actions">
@@ -424,7 +436,6 @@
     </header>
 
     <main>
-        <!-- شريط التنقل الهرمي -->
         <div class="breadcrumb" id="breadcrumbNav">
             <span class="crumb-link" onclick="goStages()">الرئيسية (المراحل الدراسية)</span>
         </div>
@@ -481,7 +492,7 @@
             </div>
         </section>
 
-        <!-- 3. لوحة الكورس (المواد / التبليغات / الامتحانات / الجدول) -->
+        <!-- 3. لوحة الكورس -->
         <section id="courseDashboardView" class="card hidden">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1.2rem;">
                 <div>
@@ -491,7 +502,6 @@
                 <button class="btn-icon" onclick="backToCourses()">← تغيير الكورس</button>
             </div>
 
-            <!-- التبويبات -->
             <div class="tabs-nav">
                 <button class="tab-btn active" onclick="switchCourseTab('subjects', this)">📚 المواد الدراسية</button>
                 <button class="tab-btn" onclick="switchCourseTab('announcements', this)">📢 التبليغات العامة</button>
@@ -499,28 +509,24 @@
                 <button class="tab-btn" onclick="switchCourseTab('schedule', this)">🗓️ جدول المحاضرات</button>
             </div>
 
-            <!-- محتوى تبويب المواد -->
             <div id="tab-subjects">
                 <div class="grid-cards" id="courseSubjectsGrid"></div>
             </div>
 
-            <!-- محتوى تبويب التبليغات -->
             <div id="tab-announcements" class="hidden">
                 <div id="courseAnnouncementsList"></div>
             </div>
 
-            <!-- محتوى تبويب الامتحانات -->
             <div id="tab-exams" class="hidden">
                 <div id="courseExamsList"></div>
             </div>
 
-            <!-- محتوى تبويب الجدول -->
             <div id="tab-schedule" class="hidden">
                 <div id="courseScheduleContainer"></div>
             </div>
         </section>
 
-        <!-- 4. صفحة المادة التفصيلية (الملازم + السجل اليومي) -->
+        <!-- 4. صفحة المادة التفصيلية -->
         <section id="subjectDetailView" class="card hidden">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
                 <div>
@@ -531,13 +537,11 @@
                 <button class="btn-icon" onclick="backToCourseDashboard()">← عودة لقائمة الكورس</button>
             </div>
 
-            <!-- قسم الملازم والملفات الثابتة للمادة -->
             <div style="margin-bottom: 2rem;">
                 <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem;">📎 الملازم والمصادر الأساسية للمادة</h3>
                 <div id="subjectResourcesList"></div>
             </div>
 
-            <!-- قسم السجل اليومي (شنو أخذنا اليوم) -->
             <div>
                 <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem;">📅 السجل اليومي للمحاضرات (شنو أخذنا اليوم)</h3>
                 <div id="subjectDailyLogsList"></div>
@@ -563,7 +567,19 @@
 
         <!-- 6. لوحة تحكم المدير الشاملة -->
         <section id="adminPanelView" class="hidden">
-            <!-- شريط اختيار المرحلة والكورس المستهدف للإدارة -->
+            <!-- شريط النشر السحابي السريع عبر GitHub data.json -->
+            <div class="publish-banner">
+                <div>
+                    <strong style="color: var(--success); font-size: 1.05rem; display: block;">☁️ نشر التعديلات للطلاب (GitHub data.json)</strong>
+                    <span style="color: var(--text-secondary); font-size: 0.86rem;">بعد إضافة أو تعديل أي مادة، انسخ الكود من هنا والصقه بملف data.json في مستودعك</span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="btn-primary" style="width: auto; background: var(--success); padding: 10px 16px;" onclick="exportPortalData()">📤 نسخ كود data.json للنشر</button>
+                    <button class="btn-icon" onclick="syncFromGitHub(true)">🔄 جلب النسخة الرسمية الحالية</button>
+                </div>
+            </div>
+
+            <!-- اختيار المرحلة والكورس -->
             <div class="card" style="border-color: var(--accent);">
                 <h2 style="margin-bottom: 1rem;">🛠️ لوحة إدارة المحتوى الأكاديمي</h2>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
@@ -604,7 +620,7 @@
                 </form>
             </div>
 
-            <!-- إضافة سجل يومي لمادة (شنو أخذنا اليوم) -->
+            <!-- إضافة سجل يومي لمادة -->
             <div class="card">
                 <h3 style="margin-bottom: 1rem;">2️⃣ تسجيل محاضرة يومية (شنو أخذنا اليوم)</h3>
                 <form onsubmit="adminAddDailyLog(event)">
@@ -741,12 +757,12 @@
                 </form>
             </div>
 
-            <!-- إدارة وحذف البيانات الحالية + التصدير والاستيراد -->
+            <!-- إدارة وحذف البيانات الحالية -->
             <div class="card">
-                <h3 style="margin-bottom: 1rem;">🗂️ إدارة المحتوى الحالي والنسخ الاحتياطي</h3>
+                <h3 style="margin-bottom: 1rem;">🗂️ إدارة المحتوى الحالي</h3>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem;">
-                    <button class="btn-icon" onclick="exportPortalData()">📤 نسخ/تصدير البيانات (JSON)</button>
-                    <button class="btn-icon" onclick="importPortalData()">📥 استيراد بيانات (JSON)</button>
+                    <button class="btn-icon" onclick="exportPortalData()">📤 نسخ كود data.json</button>
+                    <button class="btn-icon" onclick="importPortalData()">📥 استيراد كود JSON يدوياً</button>
                 </div>
                 <div id="adminCurrentContentList"></div>
             </div>
@@ -765,73 +781,75 @@
     <script>
         const ADMIN_USER = '7moda';
         const ADMIN_PASS = '@iraqbmw2006';
+        let isAdminLoggedIn = false;
 
-        // تهيئة هيكل البيانات الافتراضي لجميع المراحل والكورسات
         function getEmptyCourseData() {
             return { subjects: {}, announcements: [], exams: [], schedule: [] };
         }
 
-        function getInitialData() {
-            const saved = localStorage.getItem('renewable_portal_v2');
-            if (saved) return JSON.parse(saved);
-
-            const initial = {
+        function getDefaultFallbackData() {
+            return {
                 stage1: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
                 stage2: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
                 stage3: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
                 stage4: { course1: getEmptyCourseData(), course2: getEmptyCourseData() }
             };
+        }
 
-            // بيانات تجريبية بسيطة للمرحلة الأولى - الكورس الأول لتوضيح الشكل
-            initial.stage1.course1.subjects['sub_demo_1'] = {
-                name: 'مبادئ الطاقة المتجددة',
-                teacher: 'قسم الطاقة المتجددة',
-                resources: [
-                    { title: 'مفردات المنهج الدراسي للكورس الأول', url: 'https://example.com' }
-                ],
-                dailyLogs: [
-                    {
-                        id: 'log_1',
-                        date: '2026-11-23',
-                        dayName: 'الإثنين',
-                        topic: 'المحاضرة الأولى: مقدمة في مصادر الطاقة',
-                        summary: 'تم التعرف على أنواع الطاقة التقليدية والمتجددة ومجالات استخدام الخلايا الشمسية وطاقة الرياح.',
-                        homework: 'تحضير تقرير مختصر عن أنواع الخلايا الشمسية للأسبوع القادم',
-                        link: ''
+        let db = getDefaultFallbackData();
+
+        // جلب البيانات تلقائياً من ملف data.json الموجود بجانب index.html
+        async function syncFromGitHub(forceResetDraft = false) {
+            try {
+                // إذا المدير عنده مسودة تعديل محلية ولم يطلب تصفيرها، نستخدم مسودته أثناء وضع الإدارة فقط
+                const localDraft = localStorage.getItem('renewable_admin_draft');
+                if (isAdminLoggedIn && localDraft && !forceResetDraft) {
+                    db = JSON.parse(localDraft);
+                    refreshAdminDropdowns();
+                    return;
+                }
+
+                const response = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+                if (response.ok) {
+                    const remoteData = await response.json();
+                    if (remoteData && remoteData.stage1) {
+                        db = remoteData;
+                        if (forceResetDraft) {
+                            localStorage.removeItem('renewable_admin_draft');
+                            showToast('تمت المزامنة 🔄', 'تم جلب أحدث نسخة من ملف data.json');
+                        }
                     }
-                ]
-            };
+                }
+            } catch (err) {
+                console.warn('تعذر قراءة data.json، يتم استخدام البيانات الافتراضية:', err);
+            }
 
-            initial.stage1.course1.announcements.push({
-                id: 'ann_1',
-                date: '2026-11-30',
-                title: 'أهلاً بطلبة المرحلة الأولى',
-                body: 'سيتم تحديث هذه الصفحة يومياً بالمحاضرات المشروحة ومواعيد الامتحانات الشهرية.'
-            });
-
-            return initial;
+            // تحديث الواجهة المفتوحة حالياً
+            if (isAdminLoggedIn) {
+                refreshAdminDropdowns();
+            } else if (currentSubjectId && currentStage && currentCourse) {
+                openSubjectDetail(currentSubjectId);
+            } else if (currentCourse && currentStage) {
+                renderCourseDashboard();
+            }
         }
 
-        let db = getInitialData();
-        function saveDB() {
-            localStorage.setItem('renewable_portal_v2', JSON.stringify(db));
+        function saveDraftDB() {
+            localStorage.setItem('renewable_admin_draft', JSON.stringify(db));
         }
 
-        // متغيرات التصفح الحالية
         let currentStage = null;
         let currentStageName = '';
         let currentCourse = null;
         let currentCourseName = '';
         let currentSubjectId = null;
 
-        // تأثير إضاءة المؤشر
         const glow = document.getElementById('cursorGlow');
         document.addEventListener('mousemove', (e) => {
             glow.style.left = e.clientX + 'px';
             glow.style.top = e.clientY + 'px';
         });
 
-        // الوضع الليلي والنهاري
         function toggleTheme() {
             const html = document.documentElement;
             if (html.getAttribute('data-theme') === 'dark') {
@@ -851,7 +869,7 @@
             document.getElementById('toastMsg').textContent = msg;
             const modal = document.getElementById('toastModal');
             modal.classList.remove('hidden');
-            setTimeout(() => modal.classList.add('hidden'), 1400);
+            setTimeout(() => modal.classList.add('hidden'), 1600);
         }
 
         function hideAllViews() {
@@ -876,7 +894,6 @@
             nav.innerHTML = html;
         }
 
-        // 1. الذهاب للمراحل
         function goStages() {
             currentStage = null;
             currentStageName = '';
@@ -888,7 +905,6 @@
             updateBreadcrumb();
         }
 
-        // 2. اختيار المرحلة -> عرض الكورسات
         function selectStage(stageKey, stageLabel) {
             currentStage = stageKey;
             currentStageName = stageLabel;
@@ -906,7 +922,6 @@
             selectStage(currentStage, currentStageName);
         }
 
-        // 3. اختيار الكورس -> عرض لوحة الكورس
         function selectCourse(courseKey, courseLabel) {
             currentCourse = courseKey;
             currentCourseName = courseLabel;
@@ -935,9 +950,8 @@
         function renderCourseDashboard() {
             const cData = db[currentStage][currentCourse];
 
-            // عرض المواد
             const subGrid = document.getElementById('courseSubjectsGrid');
-            const subKeys = Object.keys(cData.subjects);
+            const subKeys = Object.keys(cData.subjects || {});
             if (subKeys.length === 0) {
                 subGrid.innerHTML = '<p style="color: var(--text-secondary);">لا توجد مواد مضافة في هذا الكورس حالياً.</p>';
             } else {
@@ -958,7 +972,6 @@
                 });
             }
 
-            // عرض التبليغات
             const annList = document.getElementById('courseAnnouncementsList');
             if (!cData.announcements || cData.announcements.length === 0) {
                 annList.innerHTML = '<p style="color: var(--text-secondary);">لا توجد تبليغات منشورة حالياً.</p>';
@@ -977,7 +990,6 @@
                 });
             }
 
-            // عرض الامتحانات الشهرية
             const examList = document.getElementById('courseExamsList');
             if (!cData.exams || cData.exams.length === 0) {
                 examList.innerHTML = '<p style="color: var(--text-secondary);">لا توجد مواعيد امتحانات محددة حالياً.</p>';
@@ -999,7 +1011,6 @@
                 });
             }
 
-            // عرض جدول المحاضرات
             const schedContainer = document.getElementById('courseScheduleContainer');
             if (!cData.schedule || cData.schedule.length === 0) {
                 schedContainer.innerHTML = '<p style="color: var(--text-secondary);">لم يتم إضافة جدول المحاضرات الأسبوعي بعد.</p>';
@@ -1022,7 +1033,6 @@
             }
         }
 
-        // 4. فتح صفحة المادة (الملازم + السجل اليومي)
         function openSubjectDetail(subId) {
             currentSubjectId = subId;
             const sub = db[currentStage][currentCourse].subjects[subId];
@@ -1034,7 +1044,6 @@
             document.getElementById('subDetailName').textContent = `📖 ${sub.name}`;
             document.getElementById('subDetailTeacher').textContent = sub.teacher ? `👤 أستاذ المادة: ${sub.teacher}` : '';
 
-            // الملازم الثابتة
             const resList = document.getElementById('subjectResourcesList');
             if (!sub.resources || sub.resources.length === 0) {
                 resList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">لا توجد ملازم مرفوعة لهذه المادة بعد.</p>';
@@ -1050,7 +1059,6 @@
                 });
             }
 
-            // السجل اليومي (شنو أخذنا اليوم)
             const logsList = document.getElementById('subjectDailyLogsList');
             if (!sub.dailyLogs || sub.dailyLogs.length === 0) {
                 logsList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">لا توجد محاضرات يومية مسجلة لهذه المادة حتى الآن.</p>';
@@ -1072,7 +1080,6 @@
             }
         }
 
-        // 5. نظام المدير
         function showAdminLogin() {
             hideAllViews();
             document.getElementById('adminLoginView').classList.remove('hidden');
@@ -1083,6 +1090,10 @@
             const u = document.getElementById('adminUser').value.trim();
             const p = document.getElementById('adminPass').value.trim();
             if (u === ADMIN_USER && p === ADMIN_PASS) {
+                isAdminLoggedIn = true;
+                const localDraft = localStorage.getItem('renewable_admin_draft');
+                if (localDraft) db = JSON.parse(localDraft);
+
                 hideAllViews();
                 document.getElementById('adminPanelView').classList.remove('hidden');
                 document.getElementById('adminEntryBtn').classList.add('hidden');
@@ -1097,12 +1108,13 @@
         }
 
         function logoutAdmin() {
+            isAdminLoggedIn = false;
             document.getElementById('adminEntryBtn').classList.remove('hidden');
             document.getElementById('logoutBtn').classList.add('hidden');
+            syncFromGitHub(false);
             goStages();
         }
 
-        // التعرف التلقائي على اسم اليوم بالعربي من التاريخ
         function getArabicDayName(dateStr) {
             if (!dateStr) return '';
             const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -1123,7 +1135,7 @@
 
         function refreshAdminDropdowns() {
             const cData = getAdminTargetCourse();
-            const subKeys = Object.keys(cData.subjects);
+            const subKeys = Object.keys(cData.subjects || {});
             const logSelect = document.getElementById('logSubSelect');
             const resSelect = document.getElementById('resSubSelect');
 
@@ -1145,10 +1157,10 @@
             const teacher = document.getElementById('newSubTeacher').value.trim();
             const id = 'sub_' + Date.now();
             cData.subjects[id] = { name, teacher, resources: [], dailyLogs: [] };
-            saveDB();
+            saveDraftDB();
             e.target.reset();
             refreshAdminDropdowns();
-            showToast('تمت الإضافة 📚', `تمت إضافة مادة (${name}) بنجاح`);
+            showToast('تمت الإضافة 📚', `أضيفت المادة (${name}) — لا تنس نسخ كود data.json لنشرها للطلاب`);
         }
 
         function adminAddDailyLog(e) {
@@ -1168,12 +1180,12 @@
                 id: 'log_' + Date.now(),
                 date, dayName, topic, summary, homework, link
             });
-            saveDB();
+            saveDraftDB();
             e.target.reset();
             document.getElementById('logDate').valueAsDate = new Date();
             updateDayNamePreview();
             refreshAdminDropdowns();
-            showToast('تم النشر 📅', `تم تسجيل محاضرة يوم ${dayName} في سجل المادة`);
+            showToast('تم الحفظ 📅', `سُجلت محاضرة يوم ${dayName} — اضغط نسخ كود data.json للنشر`);
         }
 
         function adminAddResource(e) {
@@ -1185,10 +1197,10 @@
             const title = document.getElementById('resTitle').value.trim();
             const url = document.getElementById('resUrl').value.trim();
             cData.subjects[subId].resources.push({ title, url });
-            saveDB();
+            saveDraftDB();
             e.target.reset();
             refreshAdminDropdowns();
-            showToast('تمت الإضافة 📎', 'تمت إضافة الملزمة للمادة');
+            showToast('تمت الإضافة 📎', 'أضيفت الملزمة للمادة');
         }
 
         function adminAddAnnouncement(e) {
@@ -1198,10 +1210,10 @@
             const body = document.getElementById('annBody').value.trim();
             const date = new Date().toISOString().split('T')[0];
             cData.announcements.push({ id: 'ann_' + Date.now(), date, title, body });
-            saveDB();
+            saveDraftDB();
             e.target.reset();
             refreshAdminDropdowns();
-            showToast('تم النشر 📢', 'تم نشر التبليغ العام للكورس');
+            showToast('تم الحفظ 📢', 'تم تجهيز التبليغ العام');
         }
 
         function adminAddExam(e) {
@@ -1212,10 +1224,10 @@
             const date = document.getElementById('examDate').value;
             const notes = document.getElementById('examNotes').value.trim();
             cData.exams.push({ id: 'ex_' + Date.now(), subName, type, date, notes });
-            saveDB();
+            saveDraftDB();
             e.target.reset();
             refreshAdminDropdowns();
-            showToast('تمت الإضافة 📝', 'تمت إضافة موعد الامتحان');
+            showToast('تم الحفظ 📝', 'تم إضافة موعد الامتحان');
         }
 
         function adminAddScheduleRow(e) {
@@ -1225,10 +1237,10 @@
             const time = document.getElementById('schedTime').value.trim();
             const subject = document.getElementById('schedSubject').value.trim();
             cData.schedule.push({ day, time, subject });
-            saveDB();
+            saveDraftDB();
             e.target.reset();
             refreshAdminDropdowns();
-            showToast('تم التحديث 🗓️', 'تمت إضافة الحصة للجدول الأسبوعي');
+            showToast('تم الحفظ 🗓️', 'تم إضافة الحصة للجدول');
         }
 
         function renderAdminCurrentContent() {
@@ -1236,8 +1248,7 @@
             const container = document.getElementById('adminCurrentContentList');
             let html = '';
 
-            // المواد وسجلاتها
-            const subKeys = Object.keys(cData.subjects);
+            const subKeys = Object.keys(cData.subjects || {});
             html += `<h4 style="margin-bottom: 8px; color: var(--accent);">📚 المواد الدراسية (${subKeys.length}):</h4>`;
             if (subKeys.length === 0) {
                 html += `<p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">لا توجد مواد.</p>`;
@@ -1263,9 +1274,8 @@
                 });
             }
 
-            // التبليغات
-            html += `<h4 style="margin: 1rem 0 8px; color: var(--warning);">📢 التبليغات (${cData.announcements.length}):</h4>`;
-            cData.announcements.forEach((a, idx) => {
+            html += `<h4 style="margin: 1rem 0 8px; color: var(--warning);">📢 التبليغات (${(cData.announcements || []).length}):</h4>`;
+            (cData.announcements || []).forEach((a, idx) => {
                 html += `
                     <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
                         <span>${a.title} (${a.date})</span>
@@ -1274,9 +1284,8 @@
                 `;
             });
 
-            // الامتحانات
-            html += `<h4 style="margin: 1rem 0 8px; color: var(--purple);">📝 الامتحانات (${cData.exams.length}):</h4>`;
-            cData.exams.forEach((ex, idx) => {
+            html += `<h4 style="margin: 1rem 0 8px; color: var(--purple);">📝 الامتحانات (${(cData.exams || []).length}):</h4>`;
+            (cData.exams || []).forEach((ex, idx) => {
                 html += `
                     <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
                         <span>${ex.subName} - ${ex.type} (${ex.date})</span>
@@ -1285,9 +1294,8 @@
                 `;
             });
 
-            // الجدول
-            html += `<h4 style="margin: 1rem 0 8px; color: var(--success);">🗓️ حصص الجدول (${cData.schedule.length}):</h4>`;
-            cData.schedule.forEach((sc, idx) => {
+            html += `<h4 style="margin: 1rem 0 8px; color: var(--success);">🗓️ حصص الجدول (${(cData.schedule || []).length}):</h4>`;
+            (cData.schedule || []).forEach((sc, idx) => {
                 html += `
                     <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
                         <span>${sc.day} | ${sc.time} | ${sc.subject}</span>
@@ -1302,40 +1310,39 @@
         function deleteSubject(subId) {
             if (!confirm('حذف المادة وكل محاضراتها؟')) return;
             delete getAdminTargetCourse().subjects[subId];
-            saveDB();
+            saveDraftDB();
             refreshAdminDropdowns();
         }
 
         function deleteDailyLog(subId, idx) {
             getAdminTargetCourse().subjects[subId].dailyLogs.splice(idx, 1);
-            saveDB();
+            saveDraftDB();
             refreshAdminDropdowns();
         }
 
         function deleteItem(listKey, idx) {
             getAdminTargetCourse()[listKey].splice(idx, 1);
-            saveDB();
+            saveDraftDB();
             refreshAdminDropdowns();
         }
 
-        // تصدير واستيراد البيانات
         function exportPortalData() {
-            const jsonStr = JSON.stringify(db);
+            const jsonStr = JSON.stringify(db, null, 2);
             navigator.clipboard.writeText(jsonStr).then(() => {
-                showToast('تم النسخ 📋', 'تم نسخ كود البيانات بالكامل للحافظة، تكدر تحفظه أو تنقله');
+                showToast('تم النسخ بنجاح 📋', 'الآن افتح ملف data.json في GitHub وامسح القديم والصق هذا الكود');
             });
         }
 
         function importPortalData() {
-            const pasted = prompt('الصق كود البيانات (JSON) هنا لاستعادته:');
+            const pasted = prompt('الصق كود البيانات (JSON) هنا:');
             if (!pasted) return;
             try {
                 const parsed = JSON.parse(pasted);
                 if (parsed.stage1 && parsed.stage2) {
                     db = parsed;
-                    saveDB();
+                    saveDraftDB();
                     refreshAdminDropdowns();
-                    showToast('تم الاستيراد ✅', 'تم تحديث بيانات المنصة بنجاح');
+                    showToast('تم الاستيراد ✅', 'تم تحديث البيانات بنجاح');
                 } else {
                     alert('صيغة البيانات غير صحيحة!');
                 }
@@ -1343,6 +1350,9 @@
                 alert('حدث خطأ في قراءة الكود، تأكد من نسخه بالكامل.');
             }
         }
+
+        // تحميل البيانات من السحاب عند فتح الصفحة مباشرة
+        syncFromGitHub(false);
     </script>
 </body>
 </html>
