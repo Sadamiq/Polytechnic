@@ -3,38 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة المواد والمحاضرات الذكية</title>
+    <title>بوابة قسم الطاقة المتجددة الذكية</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
     <style>
         :root {
             --bg-primary: #090d16;
             --bg-secondary: #111827;
-            --bg-card: rgba(17, 24, 39, 0.78);
+            --bg-card: rgba(17, 24, 39, 0.82);
             --text-primary: #f9fafb;
             --text-secondary: #9ca3af;
             --accent: #3b82f6;
             --accent-glow: rgba(59, 130, 246, 0.35);
             --accent-hover: #2563eb;
-            --border: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.09);
             --grid-color: rgba(255, 255, 255, 0.03);
             --danger: #ef4444;
             --success: #10b981;
             --warning: #f59e0b;
-            --warning-glow: rgba(245, 158, 11, 0.25);
+            --purple: #8b5cf6;
             --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
         }
 
         [data-theme="light"] {
             --bg-primary: #f3f4f6;
             --bg-secondary: #ffffff;
-            --bg-card: rgba(255, 255, 255, 0.88);
+            --bg-card: rgba(255, 255, 255, 0.92);
             --text-primary: #111827;
             --text-secondary: #4b5563;
             --accent: #2563eb;
             --accent-glow: rgba(37, 99, 235, 0.2);
             --accent-hover: #1d4ed8;
-            --border: rgba(0, 0, 0, 0.08);
+            --border: rgba(0, 0, 0, 0.09);
             --grid-color: rgba(0, 0, 0, 0.04);
             --shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
         }
@@ -44,7 +43,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            transition: background-color 0.35s ease, color 0.35s ease, border-color 0.3s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         body {
@@ -78,34 +77,23 @@
             z-index: -1;
         }
 
-        .top-banner {
-            background: linear-gradient(90deg, var(--accent-hover), var(--accent));
-            color: #ffffff;
-            text-align: center;
-            padding: 10px 15px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            position: sticky;
-            top: 0;
-            z-index: 120;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-
         header {
             background: var(--bg-card);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
-            padding: 0.9rem 5%;
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
-            top: 41px;
+            top: 0;
             z-index: 100;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -115,17 +103,18 @@
         }
 
         .logo-dot {
-            width: 10px;
-            height: 10px;
-            background: var(--accent);
+            width: 11px;
+            height: 11px;
+            background: var(--success);
             border-radius: 50%;
-            box-shadow: 0 0 12px var(--accent);
+            box-shadow: 0 0 12px var(--success);
         }
 
         .header-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .btn-icon {
@@ -136,8 +125,8 @@
             border-radius: 12px;
             cursor: pointer;
             font-weight: 600;
-            font-size: 0.88rem;
-            display: flex;
+            font-size: 0.86rem;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
         }
@@ -151,9 +140,29 @@
         main {
             flex: 1;
             width: 100%;
-            max-width: 920px;
-            margin: 2.5rem auto;
+            max-width: 980px;
+            margin: 2rem auto;
             padding: 0 1.2rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb span.crumb-link {
+            color: var(--accent);
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .breadcrumb span.crumb-link:hover {
+            text-decoration: underline;
         }
 
         .card {
@@ -161,117 +170,25 @@
             backdrop-filter: blur(20px);
             border: 1px solid var(--border);
             border-radius: 24px;
-            padding: 2.2rem;
+            padding: 2rem;
             box-shadow: var(--shadow);
-            animation: slideFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-bottom: 1.5rem;
         }
 
         @keyframes slideFadeIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .login-box {
-            max-width: 410px;
-            margin: 2.5rem auto;
-            text-align: center;
-        }
-
-        .login-box h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 1.8rem; }
-
-        .form-group { margin-bottom: 1.3rem; text-align: right; }
-        label {
-            display: block;
-            margin-bottom: 0.45rem;
-            font-weight: 600;
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-        }
-
-        input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            font-size: 1rem;
-            outline: none;
-            resize: vertical;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 4px var(--accent-glow);
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 14px;
-            background: var(--accent);
-            color: #fff;
-            font-size: 1rem;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 0.5rem;
-        }
-
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 8px 20px var(--accent-glow); }
-        .btn-primary:active { transform: scale(0.97); }
-
-        .overlay-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(9, 13, 22, 0.75);
-            backdrop-filter: blur(12px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-        }
-
-        .status-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 28px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            max-width: 380px;
-            width: 90%;
-            box-shadow: var(--shadow);
-            animation: popScale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes popScale {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .check-circle {
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: rgba(16, 185, 129, 0.15);
-            border: 2px solid var(--success);
-            color: var(--success);
-            font-size: 2.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.2rem;
-        }
-
-        /* شبكة المواد */
-        .subjects-grid {
+        .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 1.2rem;
             margin-top: 1.5rem;
         }
 
-        .subject-card {
+        .select-card {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -281,126 +198,210 @@
             flex-direction: column;
             gap: 10px;
             position: relative;
-            overflow: hidden;
         }
 
-        .subject-card:hover {
+        .select-card:hover {
             border-color: var(--accent);
             transform: translateY(-4px);
             box-shadow: 0 10px 25px var(--accent-glow);
         }
 
-        /* تنبيه المادة البارز */
-        .subject-alert-box {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid var(--warning);
-            color: #fbbf24;
-            padding: 1rem 1.2rem;
-            border-radius: 16px;
-            margin-bottom: 1.5rem;
+        .tabs-nav {
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            box-shadow: 0 0 20px var(--warning-glow);
-            animation: pulseGlow 2s infinite;
-        }
-
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.3); }
-            70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-        }
-
-        .lecture-header {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1.2rem;
+            gap: 8px;
+            flex-wrap: wrap;
             margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 10px 18px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 5px 15px var(--accent-glow);
         }
 
         .badge {
             background: rgba(59, 130, 246, 0.15);
             color: var(--accent);
-            padding: 5px 14px;
+            padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
+            display: inline-block;
         }
 
         .badge-warning {
-            background: rgba(245, 158, 11, 0.15);
+            background: rgba(245, 158, 11, 0.16);
             color: var(--warning);
-            padding: 3px 10px;
+            padding: 4px 12px;
             border-radius: 12px;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 700;
         }
 
-        .links-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+        .badge-success {
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--success);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
         }
 
-        .link-item {
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.16);
+            color: var(--danger);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* السجل اليومي للمادة */
+        .timeline-item {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
+            border-right: 4px solid var(--accent);
             border-radius: 16px;
-            padding: 1.1rem 1.4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
+            padding: 1.3rem;
+            margin-bottom: 1rem;
         }
 
-        .link-item:hover { border-color: var(--accent); }
+        .homework-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: var(--warning);
+            font-size: 0.9rem;
+        }
 
         .btn-link {
             background: var(--accent);
             color: white;
-            padding: 10px 20px;
-            border-radius: 12px;
+            padding: 8px 16px;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.9rem;
-            white-space: nowrap;
-        }
-        .btn-link:hover { background: var(--accent-hover); box-shadow: 0 5px 15px var(--accent-glow); }
-
-        .link-row-admin {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
+            font-size: 0.86rem;
+            display: inline-flex;
             align-items: center;
-            margin-bottom: 8px;
+            gap: 5px;
+            margin-top: 10px;
         }
 
-        .lecture-row {
-            background: var(--bg-secondary);
+        .btn-link:hover {
+            background: var(--accent-hover);
+        }
+
+        .form-group { margin-bottom: 1.1rem; text-align: right; }
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 13px;
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.2rem;
-            margin-bottom: 1rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
         }
 
-        .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-        .btn-danger:hover { background: var(--danger); color: white; }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
 
-        .btn-copy {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success);
-            border: 1px solid var(--success);
-            padding: 8px 14px;
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 13px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: none;
+            padding: 7px 12px;
             border-radius: 10px;
             font-weight: 700;
             cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .btn-danger:hover { background: var(--danger); color: white; }
+
+        .overlay-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.78);
+            backdrop-filter: blur(10px);
             display: flex;
             align-items: center;
-            gap: 5px;
+            justify-content: center;
+            z-index: 999;
+            padding: 1rem;
         }
-        .btn-copy:hover { background: var(--success); color: white; }
+
+        .status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .schedule-table th, .schedule-table td {
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: right;
+        }
+
+        .schedule-table th {
+            background: var(--bg-secondary);
+            color: var(--accent);
+        }
 
         .hidden { display: none !important; }
     </style>
@@ -410,207 +411,427 @@
     <div class="bg-grid"></div>
     <div class="cursor-glow" id="cursorGlow"></div>
 
-    <div class="top-banner" id="topBanner">
-        <span>✨ أهلاً بك في المنصة الأكاديمية — اختر مادتك الدراسية للمتابعة</span>
-    </div>
-
     <header>
-        <div class="logo" onclick="goHome()">
+        <div class="logo" onclick="goStages()">
             <span class="logo-dot"></span>
-            <span>بوابة المواد الدراسية</span>
+            <span>بوابة قسم الطاقة المتجددة</span>
         </div>
         <div class="header-actions">
             <button class="btn-icon" onclick="toggleTheme()" id="themeIcon">☀️ النهاري</button>
-            <button class="btn-icon hidden" onclick="logout()" id="logoutBtn">🚪 خروج</button>
+            <button class="btn-icon" onclick="showAdminLogin()" id="adminEntryBtn">🔐 دخول المدير</button>
+            <button class="btn-icon hidden" onclick="logoutAdmin()" id="logoutBtn">🚪 خروج المدير</button>
         </div>
     </header>
 
     <main>
-        <!-- اختيار المواد للطلاب أو تسجيل الدخول -->
-        <section id="homeView" class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 1rem;">
-                <div>
-                    <h2>📚 المواد الدراسية المتاحة</h2>
-                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 5px;">اختر المادة الدراسية لعرض محاضراتها، أو سجل الدخول كمدير</p>
+        <!-- شريط التنقل الهرمي -->
+        <div class="breadcrumb" id="breadcrumbNav">
+            <span class="crumb-link" onclick="goStages()">الرئيسية (المراحل الدراسية)</span>
+        </div>
+
+        <!-- 1. اختيار المرحلة الدراسية -->
+        <section id="stagesView" class="card">
+            <h2>🎓 اختر مرحلتك الدراسية</h2>
+            <p style="color: var(--text-secondary); margin-top: 5px;">تصفح المواد، السجل اليومي للمحاضرات، التبليغات، والامتحانات الشهرية مباشرة</p>
+            <div class="grid-cards">
+                <div class="select-card" onclick="selectStage('stage1', 'المرحلة الأولى')">
+                    <span class="badge">Stage 1</span>
+                    <div style="font-size: 1.35rem; font-weight: 800;">📘 المرحلة الأولى</div>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem;">الكورس الأول والكورس الثاني</p>
                 </div>
-                <button class="btn-icon" onclick="showLoginModal()">🔐 دخول المدير</button>
+                <div class="select-card" onclick="selectStage('stage2', 'المرحلة الثانية')">
+                    <span class="badge">Stage 2</span>
+                    <div style="font-size: 1.35rem; font-weight: 800;">📗 المرحلة الثانية</div>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem;">الكورس الأول والكورس الثاني</p>
+                </div>
+                <div class="select-card" onclick="selectStage('stage3', 'المرحلة الثالثة')">
+                    <span class="badge">Stage 3</span>
+                    <div style="font-size: 1.35rem; font-weight: 800;">📙 المرحلة الثالثة</div>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem;">الكورس الأول والكورس الثاني</p>
+                </div>
+                <div class="select-card" onclick="selectStage('stage4', 'المرحلة الرابعة')">
+                    <span class="badge">Stage 4</span>
+                    <div style="font-size: 1.35rem; font-weight: 800;">📕 المرحلة الرابعة</div>
+                    <p style="color: var(--text-secondary); font-size: 0.88rem;">الكورس الأول والكورس الثاني</p>
+                </div>
             </div>
-            <div class="subjects-grid" id="subjectsGrid"></div>
         </section>
 
-        <!-- نافذة تسجيل الدخول للمدير -->
-        <section id="loginView" class="card login-box hidden">
-            <h2>تسجيل دخول المدير</h2>
-            <form onsubmit="handleLogin(event)">
+        <!-- 2. اختيار الكورس -->
+        <section id="coursesView" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <div>
+                    <span class="badge" id="selectedStageBadge">المرحلة</span>
+                    <h2 id="selectedStageTitle" style="margin-top: 6px;">اختر الفصل الدراسي (الكورس)</h2>
+                </div>
+                <button class="btn-icon" onclick="goStages()">← تغيير المرحلة</button>
+            </div>
+
+            <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                <div class="select-card" onclick="selectCourse('course1', 'الكورس الأول')">
+                    <span class="badge-success">الفصل الأول</span>
+                    <div style="font-size: 1.4rem; font-weight: 800;">📂 الكورس الأول</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">المواد الدراسية، سجل المحاضرات اليومي، التبليغات، والامتحانات الشهرية</p>
+                </div>
+                <div class="select-card" onclick="selectCourse('course2', 'الكورس الثاني')">
+                    <span class="badge-warning">الفصل الثاني</span>
+                    <div style="font-size: 1.4rem; font-weight: 800;">📂 الكورس الثاني</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">المواد الدراسية، سجل المحاضرات اليومي، التبليغات، والامتحانات الشهرية</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. لوحة الكورس (المواد / التبليغات / الامتحانات / الجدول) -->
+        <section id="courseDashboardView" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1.2rem;">
+                <div>
+                    <span class="badge" id="courseDashboardBadge">المرحلة - الكورس</span>
+                    <h2 id="courseDashboardTitle" style="margin-top: 5px;">محتويات الكورس</h2>
+                </div>
+                <button class="btn-icon" onclick="backToCourses()">← تغيير الكورس</button>
+            </div>
+
+            <!-- التبويبات -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchCourseTab('subjects', this)">📚 المواد الدراسية</button>
+                <button class="tab-btn" onclick="switchCourseTab('announcements', this)">📢 التبليغات العامة</button>
+                <button class="tab-btn" onclick="switchCourseTab('exams', this)">📝 الامتحانات الشهرية</button>
+                <button class="tab-btn" onclick="switchCourseTab('schedule', this)">🗓️ جدول المحاضرات</button>
+            </div>
+
+            <!-- محتوى تبويب المواد -->
+            <div id="tab-subjects">
+                <div class="grid-cards" id="courseSubjectsGrid"></div>
+            </div>
+
+            <!-- محتوى تبويب التبليغات -->
+            <div id="tab-announcements" class="hidden">
+                <div id="courseAnnouncementsList"></div>
+            </div>
+
+            <!-- محتوى تبويب الامتحانات -->
+            <div id="tab-exams" class="hidden">
+                <div id="courseExamsList"></div>
+            </div>
+
+            <!-- محتوى تبويب الجدول -->
+            <div id="tab-schedule" class="hidden">
+                <div id="courseScheduleContainer"></div>
+            </div>
+        </section>
+
+        <!-- 4. صفحة المادة التفصيلية (الملازم + السجل اليومي) -->
+        <section id="subjectDetailView" class="card hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                    <span class="badge" id="subDetailBadge">المادة الدراسية</span>
+                    <h2 id="subDetailName" style="margin-top: 5px;">اسم المادة</h2>
+                    <p id="subDetailTeacher" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 3px;"></p>
+                </div>
+                <button class="btn-icon" onclick="backToCourseDashboard()">← عودة لقائمة الكورس</button>
+            </div>
+
+            <!-- قسم الملازم والملفات الثابتة للمادة -->
+            <div style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem;">📎 الملازم والمصادر الأساسية للمادة</h3>
+                <div id="subjectResourcesList"></div>
+            </div>
+
+            <!-- قسم السجل اليومي (شنو أخذنا اليوم) -->
+            <div>
+                <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem;">📅 السجل اليومي للمحاضرات (شنو أخذنا اليوم)</h3>
+                <div id="subjectDailyLogsList"></div>
+            </div>
+        </section>
+
+        <!-- 5. تسجيل دخول المدير -->
+        <section id="adminLoginView" class="card hidden" style="max-width: 420px; margin: 2rem auto;">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">🔐 دخول لوحة المدير</h2>
+            <form onsubmit="handleAdminLogin(event)">
                 <div class="form-group">
                     <label>اسم المستخدم</label>
-                    <input type="text" id="username" required autocomplete="off">
+                    <input type="text" id="adminUser" required autocomplete="off">
                 </div>
                 <div class="form-group">
-                    <label>كلمة السر</label>
-                    <input type="password" id="password" required>
+                    <label>كلمة المرور</label>
+                    <input type="password" id="adminPass" required>
                 </div>
                 <button type="submit" class="btn-primary">دخول لوحة التحكم ←</button>
-                <button type="button" class="btn-icon" onclick="goHome()" style="width: 100%; justify-content: center; margin-top: 10px;">إلغاء والعودة</button>
+                <button type="button" class="btn-icon" onclick="goStages()" style="width: 100%; justify-content: center; margin-top: 10px;">إلغاء والعودة</button>
             </form>
         </section>
 
-        <!-- واجهة عرض محاضرات مادة معينة -->
-        <section id="subjectLecturesView" class="card hidden">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <div>
-                    <span class="badge" id="subCategoryBadge">مادة دراسية</span>
-                    <h2 id="subTitleName" style="margin-top: 6px;">اسم المادة</h2>
+        <!-- 6. لوحة تحكم المدير الشاملة -->
+        <section id="adminPanelView" class="hidden">
+            <!-- شريط اختيار المرحلة والكورس المستهدف للإدارة -->
+            <div class="card" style="border-color: var(--accent);">
+                <h2 style="margin-bottom: 1rem;">🛠️ لوحة إدارة المحتوى الأكاديمي</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>اختر المرحلة المستهدفة</label>
+                        <select id="adminStageSelect" onchange="refreshAdminDropdowns()">
+                            <option value="stage1">المرحلة الأولى</option>
+                            <option value="stage2">المرحلة الثانية</option>
+                            <option value="stage3">المرحلة الثالثة</option>
+                            <option value="stage4">المرحلة الرابعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>اختر الكورس المستهدف</label>
+                        <select id="adminCourseSelect" onchange="refreshAdminDropdowns()">
+                            <option value="course1">الكورس الأول</option>
+                            <option value="course2">الكورس الثاني</option>
+                        </select>
+                    </div>
                 </div>
-                <button class="btn-icon" onclick="goHome()">← عودة للمواد</button>
             </div>
 
-            <!-- مكان ظهور التنبيه الهام إن وجد للمادة -->
-            <div id="subjectAlertContainer"></div>
-
-            <h4 style="margin-bottom: 12px; color: var(--text-secondary);">اختر المحاضرة المطلوبة وادخل رمزها:</h4>
-            <div class="links-grid" id="subjectLecturesGrid"></div>
-        </section>
-
-        <!-- بوابة المحاضرة للطالب -->
-        <section id="lectureView" class="card hidden">
-            <div class="lecture-header">
-                <span class="badge" id="lecBadge">محاضرة #1</span>
-                <h2 id="lecTitle" style="margin-top: 8px;">عنوان المحاضرة</h2>
-                <div style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 4px;" id="lecMeta">📅 التاريخ</div>
-            </div>
-            <h4 style="margin-bottom: 12px; color: var(--text-secondary);">🔗 الروابط والمرفقات المتاحة:</h4>
-            <div class="links-grid" id="lecLinksGrid"></div>
-            <button class="btn-icon" onclick="openSubjectLectures(currentSubjectId)" style="margin-top: 1.5rem; justify-content: center;">← العودة لمحاضرات المادة</button>
-        </section>
-
-        <!-- لوحة الإدارة الشاملة -->
-        <section id="adminView" class="hidden">
-            <!-- إضافة مادة جديدة -->
-            <div class="card" style="margin-bottom: 1.5rem;">
-                <h2 style="margin-bottom: 1.2rem;">➕ إضافة مادة دراسية جديدة</h2>
-                <form onsubmit="createSubject(event)">
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                        <input type="text" id="newSubName" placeholder="اسم المادة (مثال: الرياضيات)" required style="flex: 2;">
-                        <input type="text" id="newSubDesc" placeholder="وصف قصير أو اسم الدكتور" required style="flex: 2;">
-                        <button type="submit" class="btn-primary" style="flex: 1; margin-top: 0;">إضافة المادة 🚀</button>
+            <!-- إضافة مادة دراسية -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">1️⃣ إضافة مادة دراسية جديدة</h3>
+                <form onsubmit="adminAddSubject(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>اسم المادة (مثال: أسس الهندسة الكهربائية)</label>
+                            <input type="text" id="newSubName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم أستاذ المادة / ملاحظة</label>
+                            <input type="text" id="newSubTeacher" placeholder="مثال: د. أحمد">
+                        </div>
                     </div>
+                    <button type="submit" class="btn-primary">إضافة المادة للكورس المختار ➕</button>
                 </form>
             </div>
 
-            <!-- إدارة التنبيهات والتبليغات الفورية لكل مادة -->
-            <div class="card" style="margin-bottom: 1.5rem; border-color: var(--warning);">
-                <h2 style="margin-bottom: 1.2rem; color: var(--warning);">🚨 إدارة التنبيهات والامتحانات (لكل مادة)</h2>
-                <form onsubmit="updateSubjectAlert(event)">
-                    <div class="form-group">
-                        <label>اختر المادة لتحديث تنبيهها أو امتحانها القادم</label>
-                        <select id="alertSubSelect" required style="width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);"></select>
+            <!-- إضافة سجل يومي لمادة (شنو أخذنا اليوم) -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">2️⃣ تسجيل محاضرة يومية (شنو أخذنا اليوم)</h3>
+                <form onsubmit="adminAddDailyLog(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>اختر المادة</label>
+                            <select id="logSubSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>التاريخ (يتعرف على اليوم تلقائياً)</label>
+                            <input type="date" id="logDate" required onchange="updateDayNamePreview()">
+                        </div>
+                        <div class="form-group">
+                            <label>اليوم</label>
+                            <input type="text" id="logDayName" readonly style="color: var(--accent); font-weight: 700;">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>نص التنبيه أو الامتحان (مثال: باجر امتحان يومي بالفصل الثاني / أو تركه فارغاً للإلغاء)</label>
-                        <textarea id="alertTextMsg" rows="3" placeholder="اكتب التنبيه هنا، أو اترك الحقل فارغاً واضغط تحديث لإزالته نهائياً..."></textarea>
+                        <label>عنوان المحاضرة أو الموضوع</label>
+                        <input type="text" id="logTopic" placeholder="مثال: المحاضرة الثالثة - قوانين كيرشوف" required>
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button type="submit" class="btn-primary" style="background: var(--warning); color: #000; flex: 2; margin-top: 0;">نشر أو تحديث التنبيه 🔔</button>
-                        <button type="button" class="btn-danger" onclick="clearSubjectAlert()" style="flex: 1;">حذف وإخفاء التنبيه 🗑️</button>
+                    <div class="form-group">
+                        <label>شنو أخذنا وشرحنا اليوم بالتفصيل؟</label>
+                        <textarea id="logSummary" rows="3" placeholder="اكتب ملخص ما تم شرحه أو حله بالصف..." required></textarea>
                     </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>واجب بيتي أو تقرير (اختياري)</label>
+                            <input type="text" id="logHomework" placeholder="مثال: حل تمارين صفحة 15 ليوم الأربعاء">
+                        </div>
+                        <div class="form-group">
+                            <label>رابط ملف PDF أو فيديو (اختياري)</label>
+                            <input type="url" id="logLink" placeholder="https://...">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">نشر في السجل اليومي للمادة 📅</button>
                 </form>
             </div>
 
-            <!-- إضافة محاضرة لمادة معينة -->
-            <div class="card" style="margin-bottom: 1.5rem;">
-                <h2 style="margin-bottom: 1.2rem;">➕ إضافة محاضرة داخل مادة</h2>
-                <form onsubmit="createLecture(event)">
-                    <div class="form-group">
-                        <label>اختر المادة المستهدفة</label>
-                        <select id="adminSubSelect" required style="width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);"></select>
+            <!-- إضافة ملزمة أو مصدر ثابت للمادة -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">3️⃣ إضافة ملزمة أو رابط ثابت لمادة</h3>
+                <form onsubmit="adminAddResource(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>اختر المادة</label>
+                            <select id="resSubSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>اسم الملزمة / المصدر</label>
+                            <input type="text" id="resTitle" placeholder="مثال: ملزمة الفصل الأول كاملة PDF" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الرابط</label>
+                            <input type="url" id="resUrl" placeholder="https://..." required>
+                        </div>
                     </div>
+                    <button type="submit" class="btn-primary">إضافة الملزمة للمادة 📎</button>
+                </form>
+            </div>
 
+            <!-- نشر تبليغ عام للكورس -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">4️⃣ نشر تبليغ عام للكورس</h3>
+                <form onsubmit="adminAddAnnouncement(event)">
+                    <div class="form-group">
+                        <label>عنوان التبليغ</label>
+                        <input type="text" id="annTitle" placeholder="مثال: تبليغ بخصوص المختبر / تأجيل محاضرة" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نص التبليغ</label>
+                        <textarea id="annBody" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="background: var(--warning); color: #000;">نشر التبليغ 📢</button>
+                </form>
+            </div>
+
+            <!-- إضافة امتحان شهري أو كوز -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">5️⃣ إضافة موعد امتحان شهري أو كوز</h3>
+                <form onsubmit="adminAddExam(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>اسم المادة</label>
+                            <input type="text" id="examSubName" placeholder="مثال: الرياضيات" required>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع الامتحان</label>
+                            <select id="examType">
+                                <option value="امتحان شهري أول">امتحان شهري أول</option>
+                                <option value="امتحان شهري ثاني">امتحان شهري ثاني</option>
+                                <option value="كوز (امتحان يومي)">كوز (امتحان يومي)</option>
+                                <option value="امتحان عملي / مختبر">امتحان عملي / مختبر</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ الامتحان</label>
+                            <input type="date" id="examDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>المادة الداخلة بالامتحان / ملاحظات</label>
+                        <input type="text" id="examNotes" placeholder="مثال: من بداية الملزمة إلى صفحة 24" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="background: var(--purple);">إضافة للجدول الامتحاني 📝</button>
+                </form>
+            </div>
+
+            <!-- تعديل جدول المحاضرات الأسبوعي -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">6️⃣ إضافة حصة لجدول المحاضرات الأسبوعي</h3>
+                <form onsubmit="adminAddScheduleRow(event)">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem;">
                         <div class="form-group">
-                            <label>رمز الدخول للمحاضرة</label>
-                            <input type="text" id="newLecCode" placeholder="مثال: 101" required>
+                            <label>اليوم</label>
+                            <select id="schedDay">
+                                <option value="الأحد">الأحد</option>
+                                <option value="الإثنين">الإثنين</option>
+                                <option value="الثلاثاء">الثلاثاء</option>
+                                <option value="الأربعاء">الأربعاء</option>
+                                <option value="الخميس">الخميس</option>
+                            </select>
                         </div>
                         <div class="form-group">
-                            <label>عنوان المحاضرة</label>
-                            <input type="text" id="newLecTitle" required>
+                            <label>الوقت</label>
+                            <input type="text" id="schedTime" placeholder="مثال: 3:00 - 4:30 عصراً" required>
                         </div>
                         <div class="form-group">
-                            <label>التاريخ</label>
-                            <input type="date" id="newLecDate" required>
+                            <label>المادة والقاعة</label>
+                            <input type="text" id="schedSubject" placeholder="مثال: فيزياء (قاعة 4)" required>
                         </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>نص الشريط العلوي لهذه المحاضرة</label>
-                        <input type="text" id="newLecBanner" placeholder="تنبيه خاص بهذه المحاضرة..." required>
-                    </div>
-
-                    <hr style="border-color: var(--border); margin: 1.5rem 0;">
-
-                    <h4 style="margin-bottom: 10px;">إضافة خانات الروابط (اسم الرابط + الرابط)</h4>
-                    <div id="linksInputContainer">
-                        <div class="link-row-admin">
-                            <input type="text" placeholder="اسم الرابط (مثال: ملزمة PDF / شرح يوتيوب)" class="link-name-input" required style="flex: 2;">
-                            <input type="text" placeholder="الرابط (https://...)" class="link-url-input" required style="flex: 3; margin-right: 10px;">
-                        </div>
-                    </div>
-                    <button type="button" class="btn-icon" onclick="addLinkRow()" style="margin-top: 8px; margin-bottom: 1.5rem;">➕ إضافة خانة رابط أخرى</button>
-
-                    <button type="submit" class="btn-primary">حفظ ونشر المحاضرة 🚀</button>
+                    <button type="submit" class="btn-primary">إضافة للجدول الأسبوعي 🗓️</button>
                 </form>
             </div>
 
-            <!-- إدارة وحذف المواد والمحاضرات -->
+            <!-- إدارة وحذف البيانات الحالية + التصدير والاستيراد -->
             <div class="card">
-                <h2 style="margin-bottom: 1rem;">📚 إدارة المواد والبوابات الحالية</h2>
-                <div id="adminSubjectsList">جاري التحميل...</div>
+                <h3 style="margin-bottom: 1rem;">🗂️ إدارة المحتوى الحالي والنسخ الاحتياطي</h3>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <button class="btn-icon" onclick="exportPortalData()">📤 نسخ/تصدير البيانات (JSON)</button>
+                    <button class="btn-icon" onclick="importPortalData()">📥 استيراد بيانات (JSON)</button>
+                </div>
+                <div id="adminCurrentContentList"></div>
             </div>
         </section>
     </main>
 
-    <!-- شاشة النجاح الشفافة -->
-    <div id="statusOverlay" class="overlay-modal hidden">
+    <!-- نافذة إشعار سريع -->
+    <div id="toastModal" class="overlay-modal hidden">
         <div class="status-card">
-            <div class="check-circle">✓</div>
-            <h3 id="statusTitle" style="margin-bottom: 0.5rem;">تم بنجاح</h3>
-            <p id="statusMsg" style="color: var(--text-secondary); font-size: 0.95rem;">أهلاً بك، تجربة موفقة ✨</p>
-        </div>
-    </div>
-
-    <!-- نافذة إدخال رمز المحاضرة البسيطة -->
-    <div id="lectureCodeModal" class="overlay-modal hidden">
-        <div class="status-card" style="max-width: 380px;">
-            <h3 id="modalSubName" style="margin-bottom: 0.5rem; color: var(--accent);">اسم المحاضرة</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.2rem;">أدخل رمز دخول هذه المحاضرة للمتابعة:</p>
-            <form onsubmit="verifyLectureCode(event)">
-                <input type="password" id="targetLectureCodeInput" placeholder="أدخل الرمز هنا..." required style="margin-bottom: 1rem; text-align: center;">
-                <div style="display: flex; gap: 10px;">
-                    <button type="submit" class="btn-primary" style="margin-top: 0; flex: 1;">دخول</button>
-                    <button type="button" class="btn-icon" onclick="closeLectureCodeModal()" style="flex: 1; justify-content: center;">إلغاء</button>
-                </div>
-            </form>
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">✅</div>
+            <h3 id="toastTitle" style="margin-bottom: 0.4rem;">تم بنجاح</h3>
+            <p id="toastMsg" style="color: var(--text-secondary); font-size: 0.92rem;"></p>
         </div>
     </div>
 
     <script>
-        let portalData = JSON.parse(localStorage.getItem('smart_portal_master_data')) || { subjects: {} };
-
         const ADMIN_USER = '7moda';
         const ADMIN_PASS = '@iraqbmw2006';
-        const DEFAULT_BANNER = '✨ أهلاً بك في المنصة الأكاديمية — اختر مادتك الدراسية للمتابعة';
 
+        // تهيئة هيكل البيانات الافتراضي لجميع المراحل والكورسات
+        function getEmptyCourseData() {
+            return { subjects: {}, announcements: [], exams: [], schedule: [] };
+        }
+
+        function getInitialData() {
+            const saved = localStorage.getItem('renewable_portal_v2');
+            if (saved) return JSON.parse(saved);
+
+            const initial = {
+                stage1: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
+                stage2: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
+                stage3: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
+                stage4: { course1: getEmptyCourseData(), course2: getEmptyCourseData() }
+            };
+
+            // بيانات تجريبية بسيطة للمرحلة الأولى - الكورس الأول لتوضيح الشكل
+            initial.stage1.course1.subjects['sub_demo_1'] = {
+                name: 'مبادئ الطاقة المتجددة',
+                teacher: 'قسم الطاقة المتجددة',
+                resources: [
+                    { title: 'مفردات المنهج الدراسي للكورس الأول', url: 'https://example.com' }
+                ],
+                dailyLogs: [
+                    {
+                        id: 'log_1',
+                        date: '2026-11-23',
+                        dayName: 'الإثنين',
+                        topic: 'المحاضرة الأولى: مقدمة في مصادر الطاقة',
+                        summary: 'تم التعرف على أنواع الطاقة التقليدية والمتجددة ومجالات استخدام الخلايا الشمسية وطاقة الرياح.',
+                        homework: 'تحضير تقرير مختصر عن أنواع الخلايا الشمسية للأسبوع القادم',
+                        link: ''
+                    }
+                ]
+            };
+
+            initial.stage1.course1.announcements.push({
+                id: 'ann_1',
+                date: '2026-11-30',
+                title: 'أهلاً بطلبة المرحلة الأولى',
+                body: 'سيتم تحديث هذه الصفحة يومياً بالمحاضرات المشروحة ومواعيد الامتحانات الشهرية.'
+            });
+
+            return initial;
+        }
+
+        let db = getInitialData();
+        function saveDB() {
+            localStorage.setItem('renewable_portal_v2', JSON.stringify(db));
+        }
+
+        // متغيرات التصفح الحالية
+        let currentStage = null;
+        let currentStageName = '';
+        let currentCourse = null;
+        let currentCourseName = '';
         let currentSubjectId = null;
-        let selectedLectureForCode = null;
 
-        document.getElementById('newLecDate').valueAsDate = new Date();
-
+        // تأثير إضاءة المؤشر
         const glow = document.getElementById('cursorGlow');
         document.addEventListener('mousemove', (e) => {
             glow.style.left = e.clientX + 'px';
             glow.style.top = e.clientY + 'px';
         });
 
+        // الوضع الليلي والنهاري
         function toggleTheme() {
             const html = document.documentElement;
             if (html.getAttribute('data-theme') === 'dark') {
@@ -625,384 +846,503 @@
         }
         if (localStorage.getItem('theme') === 'light') toggleTheme();
 
-        function showStatus(title, msg, callback) {
-            const overlay = document.getElementById('statusOverlay');
-            document.getElementById('statusTitle').textContent = title;
-            document.getElementById('statusMsg').textContent = msg;
-            overlay.classList.remove('hidden');
-            setTimeout(() => {
-                overlay.classList.add('hidden');
-                if (callback) callback();
-            }, 1500);
+        function showToast(title, msg) {
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMsg').textContent = msg;
+            const modal = document.getElementById('toastModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.add('hidden'), 1400);
         }
 
-        function goHome() {
-            document.getElementById('homeView').classList.remove('hidden');
-            document.getElementById('loginView').classList.add('hidden');
-            document.getElementById('subjectLecturesView').classList.add('hidden');
-            document.getElementById('lectureView').classList.add('hidden');
-            document.getElementById('adminView').classList.add('hidden');
-            document.getElementById('logoutBtn').classList.add('hidden');
-            document.getElementById('topBanner').innerHTML = `<span>${DEFAULT_BANNER}</span>`;
-            renderHomeSubjects();
-        }
-
-        function showLoginModal() {
-            document.getElementById('homeView').classList.add('hidden');
-            document.getElementById('loginView').classList.remove('hidden');
-        }
-
-        function renderHomeSubjects() {
-            const grid = document.getElementById('subjectsGrid');
-            const subjectsKeys = Object.keys(portalData.subjects);
-
-            if (subjectsKeys.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-secondary); grid-column: span 1;">لا توجد مواد دراسية مضافة حالياً. (سجل دخولك كمدير لإضافة المواد).</p>';
-                return;
-            }
-
-            grid.innerHTML = '';
-            subjectsKeys.forEach(subId => {
-                const sub = portalData.subjects[subId];
-                const lecCount = Object.keys(sub.lectures || {}).length;
-                const hasAlert = sub.alert && sub.alert.trim() !== '';
-
-                grid.innerHTML += `
-                    <div class="subject-card" onclick="openSubjectLectures('${subId}')">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <div style="font-size: 1.3rem; font-weight: 800;">📖 ${sub.name}</div>
-                            ${hasAlert ? '<span class="badge-warning">🚨 يوجد تنبيه</span>' : ''}
-                        </div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem;">👤 ${sub.description || 'بدون وصف'}</div>
-                        <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; pt: 10px;">
-                            <span class="badge">${lecCount} محاضرات</span>
-                            <span style="color: var(--accent); font-weight: 700;">دخول المادة ←</span>
-                        </div>
-                    </div>
-                `;
+        function hideAllViews() {
+            ['stagesView', 'coursesView', 'courseDashboardView', 'subjectDetailView', 'adminLoginView', 'adminPanelView'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
             });
         }
 
-        function openSubjectLectures(subId) {
-            currentSubjectId = subId;
-            const sub = portalData.subjects[subId];
-            
-            document.getElementById('homeView').classList.add('hidden');
-            document.getElementById('lectureView').classList.add('hidden');
-            document.getElementById('subjectLecturesView').classList.remove('hidden');
+        function updateBreadcrumb() {
+            const nav = document.getElementById('breadcrumbNav');
+            let html = `<span class="crumb-link" onclick="goStages()">الرئيسية</span>`;
+            if (currentStageName) {
+                html += ` <span>/</span> <span class="crumb-link" onclick="selectStage('${currentStage}', '${currentStageName}')">${currentStageName}</span>`;
+            }
+            if (currentCourseName) {
+                html += ` <span>/</span> <span class="crumb-link" onclick="selectCourse('${currentCourse}', '${currentCourseName}')">${currentCourseName}</span>`;
+            }
+            if (currentSubjectId && db[currentStage][currentCourse].subjects[currentSubjectId]) {
+                const subName = db[currentStage][currentCourse].subjects[currentSubjectId].name;
+                html += ` <span>/</span> <span>${subName}</span>`;
+            }
+            nav.innerHTML = html;
+        }
 
-            document.getElementById('subCategoryBadge').textContent = `قسم المادة`;
-            document.getElementById('subTitleName').textContent = sub.name;
+        // 1. الذهاب للمراحل
+        function goStages() {
+            currentStage = null;
+            currentStageName = '';
+            currentCourse = null;
+            currentCourseName = '';
+            currentSubjectId = null;
+            hideAllViews();
+            document.getElementById('stagesView').classList.remove('hidden');
+            updateBreadcrumb();
+        }
 
-            // عرض التنبيه البارز للمادة إذا كان موجوداً
-            const alertContainer = document.getElementById('subjectAlertContainer');
-            if (sub.alert && sub.alert.trim() !== '') {
-                alertContainer.innerHTML = `
-                    <div class="subject-alert-box">
-                        <span style="font-size: 1.5rem;">🔔</span>
-                        <div>
-                            <strong style="display: block; font-size: 1.05rem; margin-bottom: 4px;">تنبيه هامة / امتحان قادم:</strong>
-                            <p style="font-size: 0.95rem; line-height: 1.5; white-space: pre-line;">${sub.alert}</p>
-                        </div>
-                    </div>
-                `;
+        // 2. اختيار المرحلة -> عرض الكورسات
+        function selectStage(stageKey, stageLabel) {
+            currentStage = stageKey;
+            currentStageName = stageLabel;
+            currentCourse = null;
+            currentCourseName = '';
+            currentSubjectId = null;
+            hideAllViews();
+            document.getElementById('selectedStageBadge').textContent = stageLabel;
+            document.getElementById('selectedStageTitle').textContent = `${stageLabel} — اختر الكورس الدراسي`;
+            document.getElementById('coursesView').classList.remove('hidden');
+            updateBreadcrumb();
+        }
+
+        function backToCourses() {
+            selectStage(currentStage, currentStageName);
+        }
+
+        // 3. اختيار الكورس -> عرض لوحة الكورس
+        function selectCourse(courseKey, courseLabel) {
+            currentCourse = courseKey;
+            currentCourseName = courseLabel;
+            currentSubjectId = null;
+            hideAllViews();
+            document.getElementById('courseDashboardBadge').textContent = `${currentStageName} • ${courseLabel}`;
+            document.getElementById('courseDashboardTitle').textContent = `محتويات ${courseLabel}`;
+            document.getElementById('courseDashboardView').classList.remove('hidden');
+            updateBreadcrumb();
+            renderCourseDashboard();
+        }
+
+        function backToCourseDashboard() {
+            selectCourse(currentCourse, currentCourseName);
+        }
+
+        function switchCourseTab(tabName, btnElement) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+            ['tab-subjects', 'tab-announcements', 'tab-exams', 'tab-schedule'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+        }
+
+        function renderCourseDashboard() {
+            const cData = db[currentStage][currentCourse];
+
+            // عرض المواد
+            const subGrid = document.getElementById('courseSubjectsGrid');
+            const subKeys = Object.keys(cData.subjects);
+            if (subKeys.length === 0) {
+                subGrid.innerHTML = '<p style="color: var(--text-secondary);">لا توجد مواد مضافة في هذا الكورس حالياً.</p>';
             } else {
-                alertContainer.innerHTML = '';
-            }
-
-            const grid = document.getElementById('subjectLecturesGrid');
-            const lecKeys = Object.keys(sub.lectures || {});
-
-            if (lecKeys.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-secondary);">لا توجد محاضرات منشورة في هذه المادة حتى الآن.</p>';
-                return;
-            }
-
-            grid.innerHTML = '';
-            lecKeys.forEach(lecCode => {
-                const lec = sub.lectures[lecCode];
-                grid.innerHTML += `
-                    <div class="link-item" style="cursor: pointer;" onclick="promptLectureCode('${subId}', '${lecCode}')">
-                        <div>
-                            <div style="font-weight: 700; font-size: 1.05rem;">📄 ${lec.title}</div>
-                            <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">📅 التاريخ: ${lec.date} | 🔗 الروابط: ${(lec.links || []).length}</div>
+                subGrid.innerHTML = '';
+                subKeys.forEach(sId => {
+                    const s = cData.subjects[sId];
+                    const logsCount = (s.dailyLogs || []).length;
+                    subGrid.innerHTML += `
+                        <div class="select-card" onclick="openSubjectDetail('${sId}')">
+                            <div style="font-size: 1.2rem; font-weight: 800;">📖 ${s.name}</div>
+                            <div style="color: var(--text-secondary); font-size: 0.88rem;">👤 ${s.teacher || 'أستاذ المادة'}</div>
+                            <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 8px;">
+                                <span class="badge">${logsCount} محاضرة مسجلة</span>
+                                <span style="color: var(--accent); font-weight: 700; font-size: 0.88rem;">فتح السجل ←</span>
+                            </div>
                         </div>
-                        <button class="btn-link">دخول المحاضرة 🔒</button>
-                    </div>
-                `;
-            });
-        }
-
-        function promptLectureCode(subId, lecCode) {
-            selectedLectureForCode = { subId, lecCode };
-            const sub = portalData.subjects[subId];
-            const lec = sub.lectures[lecCode];
-
-            document.getElementById('modalSubName').textContent = `${sub.name} - ${lec.title}`;
-            document.getElementById('targetLectureCodeInput').value = '';
-            document.getElementById('lectureCodeModal').classList.remove('hidden');
-            document.getElementById('targetLectureCodeInput').focus();
-        }
-
-        function closeLectureCodeModal() {
-            document.getElementById('lectureCodeModal').classList.add('hidden');
-            selectedLectureForCode = null;
-        }
-
-        function verifyLectureCode(e) {
-            e.preventDefault();
-            const enteredCode = document.getElementById('targetLectureCodeInput').value.trim();
-            const { subId, lecCode } = selectedLectureForCode;
-
-            if (enteredCode === lecCode) {
-                closeLectureCodeModal();
-                const lec = portalData.subjects[subId].lectures[lecCode];
-                showStatus('تم التحقق بنجاح', 'أهلاً بك في المحاضرة ✨', () => {
-                    renderLectureGate(lec, subId);
+                    `;
                 });
+            }
+
+            // عرض التبليغات
+            const annList = document.getElementById('courseAnnouncementsList');
+            if (!cData.announcements || cData.announcements.length === 0) {
+                annList.innerHTML = '<p style="color: var(--text-secondary);">لا توجد تبليغات منشورة حالياً.</p>';
             } else {
-                alert('رمز الدخول غير صحيح! تأكد من الرمز الخاص بهذه المحاضرة.');
-            }
-        }
-
-        function renderLectureGate(lec, subId) {
-            document.getElementById('subjectLecturesView').classList.add('hidden');
-            document.getElementById('lectureView').classList.remove('hidden');
-            document.getElementById('logoutBtn').classList.remove('hidden');
-
-            document.getElementById('topBanner').innerHTML = `<span>📢 ${lec.banner || DEFAULT_BANNER}</span>`;
-            document.getElementById('lecBadge').textContent = `محاضرة مادة: ${portalData.subjects[subId].name}`;
-            document.getElementById('lecTitle').textContent = lec.title;
-            document.getElementById('lecMeta').textContent = `📅 تاريخ النشر: ${lec.date}`;
-
-            const grid = document.getElementById('lecLinksGrid');
-            grid.innerHTML = '';
-
-            let quickShareBox = `
-                <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 16px; padding: 1.2rem; margin-bottom: 1.2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                    <div>
-                        <strong style="font-size: 1rem;">📋 مشاركة المحاضرة للطلاب</strong>
-                        <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 3px;">انسخ رسالة كاملة وجاهزة للكروب بضغطة زر</div>
-                    </div>
-                    <button class="btn-copy" onclick="copyLectureShareText('${subId}', '${lec.code || ''}', '${lec.title}')">نسخ رسالة الكروب 📋</button>
-                </div>
-            `;
-            grid.innerHTML += quickShareBox;
-
-            if (!lec.links || lec.links.length === 0) {
-                grid.innerHTML += '<p style="color: var(--text-secondary);">لا توجد روابط مضافة في هذه المحاضرة.</p>';
-                return;
-            }
-
-            lec.links.forEach(item => {
-                grid.innerHTML += `
-                    <div class="link-item">
-                        <div style="font-weight: 700; font-size: 1.05rem;">🔗 ${item.name}</div>
-                        <a href="${item.url}" target="_blank" class="btn-link">فتح الرابط ↗</a>
-                    </div>
-                `;
-            });
-        }
-
-        function copyLectureShareText(subId, code, title) {
-            const subName = portalData.subjects[subId].name;
-            const siteUrl = window.location.href.split('?')[0];
-            const textToCopy = `📢 *تنبيه محاضرة جديدة* \n📖 المادة: ${subName}\n📄 العنوان: ${title}\n🔗 رابط المنصة: ${siteUrl}\n👤 اسم المستخدم: اختر المادة وادخل برمز المحاضرة\n🔑 رمز الدخول الخاص بالمحاضرة: ${code}\n\nبالتوفيق للجميع! ✨`;
-
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                showStatus('تم النسخ بنجاح! 📋', 'تم نسخ تفاصيل المحاضرة والرمز، ألصقها مباشرة في كروب الطلاب');
-            });
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const user = document.getElementById('username').value.trim();
-            const pass = document.getElementById('password').value.trim();
-
-            if (user === ADMIN_USER && pass === ADMIN_PASS) {
-                showStatus('أهلاً بك أيها المدير 👑', 'جاري فتح لوحة التحكم الشاملة...', () => {
-                    document.getElementById('loginView').classList.add('hidden');
-                    document.getElementById('adminView').classList.remove('hidden');
-                    document.getElementById('logoutBtn').classList.remove('hidden');
-                    document.getElementById('topBanner').innerHTML = '<span>🛠️ وضع الإدارة النشط — تحكم كامل بالمواد والمحاضرات والتنبيهات</span>';
-                    loadAdminPanel();
+                annList.innerHTML = '';
+                [...cData.announcements].reverse().forEach(ann => {
+                    annList.innerHTML += `
+                        <div class="timeline-item" style="border-right-color: var(--warning);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 6px;">
+                                <strong style="font-size: 1.05rem; color: var(--warning);">📢 ${ann.title}</strong>
+                                <span style="font-size: 0.82rem; color: var(--text-secondary);">📅 ${ann.date}</span>
+                            </div>
+                            <p style="line-height: 1.6; white-space: pre-line;">${ann.body}</p>
+                        </div>
+                    `;
                 });
+            }
+
+            // عرض الامتحانات الشهرية
+            const examList = document.getElementById('courseExamsList');
+            if (!cData.exams || cData.exams.length === 0) {
+                examList.innerHTML = '<p style="color: var(--text-secondary);">لا توجد مواعيد امتحانات محددة حالياً.</p>';
             } else {
-                alert('اسم المستخدم أو كلمة السر غير صحيحة!');
-            }
-        }
-
-        function addLinkRow() {
-            const container = document.getElementById('linksInputContainer');
-            const div = document.createElement('div');
-            div.className = 'link-row-admin';
-            div.style.marginTop = '8px';
-            div.innerHTML = `
-                <input type="text" placeholder="اسم الرابط (مثال: قناة تلكرام / شرح يوتيوب)" class="link-name-input" required style="flex: 2;">
-                <input type="text" placeholder="الرابط (https://...)" class="link-url-input" required style="flex: 3; margin-right: 10px;">
-                <button type="button" class="btn-danger" onclick="this.parentElement.remove()" style="margin-right: 8px; padding: 12px;">✕</button>
-            `;
-            container.appendChild(div);
-        }
-
-        function createSubject(e) {
-            e.preventDefault();
-            const name = document.getElementById('newSubName').value.trim();
-            const desc = document.getElementById('newSubDesc').value.trim();
-            const subId = 'sub_' + Date.now();
-
-            portalData.subjects[subId] = { name, description: desc, alert: '', lectures: {} };
-            localStorage.setItem('smart_portal_master_data', JSON.stringify(portalData));
-
-            showStatus('تم إضافة المادة بنجاح! 📚', `أصبح بإمكانك نشر محاضرات لـ (${name})`);
-            e.target.reset();
-            loadAdminPanel();
-        }
-
-        // تحديث أو نشر تنبيه خاص بالمادة
-        function updateSubjectAlert(e) {
-            e.preventDefault();
-            const subId = document.getElementById('alertSubSelect').value;
-            const alertMsg = document.getElementById('alertTextMsg').value.trim();
-
-            if (!portalData.subjects[subId]) return;
-
-            portalData.subjects[subId].alert = alertMsg;
-            localStorage.setItem('smart_portal_master_data', JSON.stringify(portalData));
-
-            showStatus('تم تحديث التنبيه بنجاح! 🔔', 'سيظهر التنبيه فوراً للطلاب عند دخولهم للمادة');
-            document.getElementById('alertTextMsg').value = '';
-            loadAdminPanel();
-        }
-
-        // مسح وإلغاء التنبيه تماماً
-        function clearSubjectAlert() {
-            const subId = document.getElementById('alertSubSelect').value;
-            if (!portalData.subjects[subId]) return;
-
-            portalData.subjects[subId].alert = '';
-            localStorage.setItem('smart_portal_master_data', JSON.stringify(portalData));
-
-            showStatus('تم إزالة التنبيه بنجاح! 🗑️', 'تم إخفاء الشاشة التنبيهية من صفحة المادة');
-            document.getElementById('alertTextMsg').value = '';
-            loadAdminPanel();
-        }
-
-        function createLecture(e) {
-            e.preventDefault();
-            const subId = document.getElementById('adminSubSelect').value;
-            const code = document.getElementById('newLecCode').value.trim();
-            const title = document.getElementById('newLecTitle').value.trim();
-            const date = document.getElementById('newLecDate').value;
-            const banner = document.getElementById('newLecBanner').value.trim();
-
-            const nameInputs = document.querySelectorAll('.link-name-input');
-            const urlInputs = document.querySelectorAll('.link-url-input');
-            const links = [];
-
-            for (let i = 0; i < nameInputs.length; i++) {
-                if (nameInputs[i].value && urlInputs[i].value) {
-                    links.push({ name: nameInputs[i].value, url: urlInputs[i].value });
-                }
-            }
-
-            if (!portalData.subjects[subId].lectures) {
-                portalData.subjects[subId].lectures = {};
-            }
-
-            portalData.subjects[subId].lectures[code] = { code, title, date, banner, links };
-            localStorage.setItem('smart_portal_master_data', JSON.stringify(portalData));
-
-            showStatus('تم نشر المحاضرة بنجاح! 🚀', `تم ربط المحاضرة بالمادة المطلوبة`);
-            e.target.reset();
-            document.getElementById('newLecDate').valueAsDate = new Date();
-            loadAdminPanel();
-        }
-
-        function loadAdminPanel() {
-            const select = document.getElementById('adminSubSelect');
-            const alertSelect = document.getElementById('alertSubSelect');
-            const list = document.getElementById('adminSubjectsList');
-            const subjectsKeys = Object.keys(portalData.subjects);
-
-            select.innerHTML = '';
-            alertSelect.innerHTML = '';
-
-            if (subjectsKeys.length === 0) {
-                select.innerHTML = '<option value="">أضف مادة أولاً بالأعلى</option>';
-                alertSelect.innerHTML = '<option value="">أضف مادة أولاً بالأعلى</option>';
-                list.innerHTML = '<p style="color: var(--text-secondary);">لا توجد مواد أو محاضرات مضافة حتى الآن.</p>';
-                return;
-            }
-
-            subjectsKeys.forEach(subId => {
-                const sub = portalData.subjects[subId];
-                select.innerHTML += `<option value="${subId}">${sub.name}</option>`;
-                alertSelect.innerHTML += `<option value="${subId}">${sub.name} ${sub.alert ? ' (يوجد تنبيه نشط 🔔)' : ''}</option>`;
-            });
-
-            list.innerHTML = '';
-            subjectsKeys.forEach(subId => {
-                const sub = portalData.subjects[subId];
-                let lecturesHtml = '';
-                const lecKeys = Object.keys(sub.lectures || {});
-
-                if (lecKeys.length === 0) {
-                    lecturesHtml = '<p style="color: var(--text-secondary); font-size: 0.85rem; margin: 8px 0;">لا توجد محاضرات في هذه المادة.</p>';
-                } else {
-                    lecKeys.forEach(code => {
-                        const lec = sub.lectures[code];
-                        lecturesHtml += `
-                            <div style="background: var(--bg-primary); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center;">
+                examList.innerHTML = '';
+                cData.exams.forEach(ex => {
+                    examList.innerHTML += `
+                        <div class="timeline-item" style="border-right-color: var(--purple);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
                                 <div>
-                                    <strong>📄 ${lec.title}</strong>
-                                    <div style="font-size: 0.8rem; color: var(--text-secondary);">الرمز السري: ${code} | 📅 ${lec.date}</div>
+                                    <span class="badge-danger">${ex.type}</span>
+                                    <strong style="font-size: 1.1rem; margin-right: 8px;">📝 ${ex.subName}</strong>
                                 </div>
-                                <button class="btn-danger" onclick="deleteLecture('${subId}', '${code}')" style="padding: 6px 10px; font-size: 0.8rem;">حذف 🗑️</button>
+                                <span class="badge-warning">📅 التاريخ: ${ex.date}</span>
                             </div>
-                        `;
-                    });
-                }
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 5px;">📌 المادة المطلوبة: ${ex.notes}</p>
+                        </div>
+                    `;
+                });
+            }
 
-                list.innerHTML += `
-                    <div class="lecture-row">
-                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
-                            <div>
-                                <span class="badge">مادة دراسية</span>
-                                <strong style="margin-right: 8px; font-size: 1.1rem;">📖 ${sub.name}</strong>
-                                <span style="color: var(--text-secondary); font-size: 0.85rem;">(${sub.description || ''})</span>
-                                ${sub.alert ? '<div style="color: var(--warning); font-size: 0.82rem; margin-top: 4px;">🔔 التنبيه الحالي: ' + sub.alert + '</div>' : ''}
+            // عرض جدول المحاضرات
+            const schedContainer = document.getElementById('courseScheduleContainer');
+            if (!cData.schedule || cData.schedule.length === 0) {
+                schedContainer.innerHTML = '<p style="color: var(--text-secondary);">لم يتم إضافة جدول المحاضرات الأسبوعي بعد.</p>';
+            } else {
+                let rows = cData.schedule.map(r => `
+                    <tr>
+                        <td><strong>${r.day}</strong></td>
+                        <td>${r.time}</td>
+                        <td>${r.subject}</td>
+                    </tr>
+                `).join('');
+                schedContainer.innerHTML = `
+                    <table class="schedule-table">
+                        <thead>
+                            <tr><th>اليوم</th><th>الوقت</th><th>المادة والقاعة</th></tr>
+                        </thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                `;
+            }
+        }
+
+        // 4. فتح صفحة المادة (الملازم + السجل اليومي)
+        function openSubjectDetail(subId) {
+            currentSubjectId = subId;
+            const sub = db[currentStage][currentCourse].subjects[subId];
+            hideAllViews();
+            document.getElementById('subjectDetailView').classList.remove('hidden');
+            updateBreadcrumb();
+
+            document.getElementById('subDetailBadge').textContent = `${currentStageName} • ${currentCourseName}`;
+            document.getElementById('subDetailName').textContent = `📖 ${sub.name}`;
+            document.getElementById('subDetailTeacher').textContent = sub.teacher ? `👤 أستاذ المادة: ${sub.teacher}` : '';
+
+            // الملازم الثابتة
+            const resList = document.getElementById('subjectResourcesList');
+            if (!sub.resources || sub.resources.length === 0) {
+                resList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">لا توجد ملازم مرفوعة لهذه المادة بعد.</p>';
+            } else {
+                resList.innerHTML = '';
+                sub.resources.forEach(r => {
+                    resList.innerHTML += `
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <span style="font-weight: 700;">📄 ${r.title}</span>
+                            <a href="${r.url}" target="_blank" class="btn-link" style="margin-top: 0;">فتح / تحميل ↗</a>
+                        </div>
+                    `;
+                });
+            }
+
+            // السجل اليومي (شنو أخذنا اليوم)
+            const logsList = document.getElementById('subjectDailyLogsList');
+            if (!sub.dailyLogs || sub.dailyLogs.length === 0) {
+                logsList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">لا توجد محاضرات يومية مسجلة لهذه المادة حتى الآن.</p>';
+            } else {
+                logsList.innerHTML = '';
+                [...sub.dailyLogs].reverse().forEach(log => {
+                    logsList.innerHTML += `
+                        <div class="timeline-item">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                                <span class="badge-success">🗓️ يوم ${log.dayName} — ${log.date}</span>
                             </div>
-                            <button class="btn-danger" onclick="deleteSubject('${subId}')">حذف المادة بالكامل 🗑️</button>
+                            <h4 style="font-size: 1.08rem; margin-bottom: 6px; color: var(--text-primary);">${log.topic}</h4>
+                            <p style="color: var(--text-secondary); line-height: 1.65; white-space: pre-line;">${log.summary}</p>
+                            ${log.homework ? `<div class="homework-box">✍️ <strong>واجب / مطلوب:</strong> ${log.homework}</div>` : ''}
+                            ${log.link ? `<a href="${log.link}" target="_blank" class="btn-link">🔗 فتح رابط أو ملف المحاضرة ↗</a>` : ''}
                         </div>
-                        <div style="padding-right: 10px;">
-                            <div style="font-weight: 700; font-size: 0.9rem; color: var(--text-secondary);">محاضرات هذه المادة:</div>
-                            ${lecturesHtml}
+                    `;
+                });
+            }
+        }
+
+        // 5. نظام المدير
+        function showAdminLogin() {
+            hideAllViews();
+            document.getElementById('adminLoginView').classList.remove('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('adminUser').value.trim();
+            const p = document.getElementById('adminPass').value.trim();
+            if (u === ADMIN_USER && p === ADMIN_PASS) {
+                hideAllViews();
+                document.getElementById('adminPanelView').classList.remove('hidden');
+                document.getElementById('adminEntryBtn').classList.add('hidden');
+                document.getElementById('logoutBtn').classList.remove('hidden');
+                document.getElementById('logDate').valueAsDate = new Date();
+                updateDayNamePreview();
+                refreshAdminDropdowns();
+                showToast('أهلاً بك أيها المدير 👑', 'تم فتح لوحة التحكم بنجاح');
+            } else {
+                alert('بيانات الدخول غير صحيحة!');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminEntryBtn').classList.remove('hidden');
+            document.getElementById('logoutBtn').classList.add('hidden');
+            goStages();
+        }
+
+        // التعرف التلقائي على اسم اليوم بالعربي من التاريخ
+        function getArabicDayName(dateStr) {
+            if (!dateStr) return '';
+            const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const d = new Date(dateStr + 'T00:00:00');
+            return days[d.getDay()] || '';
+        }
+
+        function updateDayNamePreview() {
+            const dateVal = document.getElementById('logDate').value;
+            document.getElementById('logDayName').value = getArabicDayName(dateVal);
+        }
+
+        function getAdminTargetCourse() {
+            const st = document.getElementById('adminStageSelect').value;
+            const cr = document.getElementById('adminCourseSelect').value;
+            return db[st][cr];
+        }
+
+        function refreshAdminDropdowns() {
+            const cData = getAdminTargetCourse();
+            const subKeys = Object.keys(cData.subjects);
+            const logSelect = document.getElementById('logSubSelect');
+            const resSelect = document.getElementById('resSubSelect');
+
+            if (subKeys.length === 0) {
+                logSelect.innerHTML = '<option value="">أضف مادة أولاً بالأعلى</option>';
+                resSelect.innerHTML = '<option value="">أضف مادة أولاً بالأعلى</option>';
+            } else {
+                const opts = subKeys.map(id => `<option value="${id}">${cData.subjects[id].name}</option>`).join('');
+                logSelect.innerHTML = opts;
+                resSelect.innerHTML = opts;
+            }
+            renderAdminCurrentContent();
+        }
+
+        function adminAddSubject(e) {
+            e.preventDefault();
+            const cData = getAdminTargetCourse();
+            const name = document.getElementById('newSubName').value.trim();
+            const teacher = document.getElementById('newSubTeacher').value.trim();
+            const id = 'sub_' + Date.now();
+            cData.subjects[id] = { name, teacher, resources: [], dailyLogs: [] };
+            saveDB();
+            e.target.reset();
+            refreshAdminDropdowns();
+            showToast('تمت الإضافة 📚', `تمت إضافة مادة (${name}) بنجاح`);
+        }
+
+        function adminAddDailyLog(e) {
+            e.preventDefault();
+            const cData = getAdminTargetCourse();
+            const subId = document.getElementById('logSubSelect').value;
+            if (!cData.subjects[subId]) return alert('يرجى إضافة مادة أولاً!');
+
+            const date = document.getElementById('logDate').value;
+            const dayName = getArabicDayName(date);
+            const topic = document.getElementById('logTopic').value.trim();
+            const summary = document.getElementById('logSummary').value.trim();
+            const homework = document.getElementById('logHomework').value.trim();
+            const link = document.getElementById('logLink').value.trim();
+
+            cData.subjects[subId].dailyLogs.push({
+                id: 'log_' + Date.now(),
+                date, dayName, topic, summary, homework, link
+            });
+            saveDB();
+            e.target.reset();
+            document.getElementById('logDate').valueAsDate = new Date();
+            updateDayNamePreview();
+            refreshAdminDropdowns();
+            showToast('تم النشر 📅', `تم تسجيل محاضرة يوم ${dayName} في سجل المادة`);
+        }
+
+        function adminAddResource(e) {
+            e.preventDefault();
+            const cData = getAdminTargetCourse();
+            const subId = document.getElementById('resSubSelect').value;
+            if (!cData.subjects[subId]) return alert('يرجى إضافة مادة أولاً!');
+
+            const title = document.getElementById('resTitle').value.trim();
+            const url = document.getElementById('resUrl').value.trim();
+            cData.subjects[subId].resources.push({ title, url });
+            saveDB();
+            e.target.reset();
+            refreshAdminDropdowns();
+            showToast('تمت الإضافة 📎', 'تمت إضافة الملزمة للمادة');
+        }
+
+        function adminAddAnnouncement(e) {
+            e.preventDefault();
+            const cData = getAdminTargetCourse();
+            const title = document.getElementById('annTitle').value.trim();
+            const body = document.getElementById('annBody').value.trim();
+            const date = new Date().toISOString().split('T')[0];
+            cData.announcements.push({ id: 'ann_' + Date.now(), date, title, body });
+            saveDB();
+            e.target.reset();
+            refreshAdminDropdowns();
+            showToast('تم النشر 📢', 'تم نشر التبليغ العام للكورس');
+        }
+
+        function adminAddExam(e) {
+            e.preventDefault();
+            const cData = getAdminTargetCourse();
+            const subName = document.getElementById('examSubName').value.trim();
+            const type = document.getElementById('examType').value;
+            const date = document.getElementById('examDate').value;
+            const notes = document.getElementById('examNotes').value.trim();
+            cData.exams.push({ id: 'ex_' + Date.now(), subName, type, date, notes });
+            saveDB();
+            e.target.reset();
+            refreshAdminDropdowns();
+            showToast('تمت الإضافة 📝', 'تمت إضافة موعد الامتحان');
+        }
+
+        function adminAddScheduleRow(e) {
+            e.preventDefault();
+            const cData = getAdminTargetCourse();
+            const day = document.getElementById('schedDay').value;
+            const time = document.getElementById('schedTime').value.trim();
+            const subject = document.getElementById('schedSubject').value.trim();
+            cData.schedule.push({ day, time, subject });
+            saveDB();
+            e.target.reset();
+            refreshAdminDropdowns();
+            showToast('تم التحديث 🗓️', 'تمت إضافة الحصة للجدول الأسبوعي');
+        }
+
+        function renderAdminCurrentContent() {
+            const cData = getAdminTargetCourse();
+            const container = document.getElementById('adminCurrentContentList');
+            let html = '';
+
+            // المواد وسجلاتها
+            const subKeys = Object.keys(cData.subjects);
+            html += `<h4 style="margin-bottom: 8px; color: var(--accent);">📚 المواد الدراسية (${subKeys.length}):</h4>`;
+            if (subKeys.length === 0) {
+                html += `<p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">لا توجد مواد.</p>`;
+            } else {
+                subKeys.forEach(sId => {
+                    const s = cData.subjects[sId];
+                    let logsHtml = (s.dailyLogs || []).map((l, idx) => `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--bg-primary); border-radius: 8px; margin-top: 6px; font-size: 0.85rem;">
+                            <span>📅 ${l.dayName} (${l.date}) - ${l.topic}</span>
+                            <button class="btn-danger" onclick="deleteDailyLog('${sId}', ${idx})">حذف السجل</button>
                         </div>
+                    `).join('');
+
+                    html += `
+                        <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <strong>📖 ${s.name}</strong>
+                                <button class="btn-danger" onclick="deleteSubject('${sId}')">حذف المادة 🗑️</button>
+                            </div>
+                            ${logsHtml}
+                        </div>
+                    `;
+                });
+            }
+
+            // التبليغات
+            html += `<h4 style="margin: 1rem 0 8px; color: var(--warning);">📢 التبليغات (${cData.announcements.length}):</h4>`;
+            cData.announcements.forEach((a, idx) => {
+                html += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
+                        <span>${a.title} (${a.date})</span>
+                        <button class="btn-danger" onclick="deleteItem('announcements', ${idx})">حذف</button>
                     </div>
                 `;
             });
-        }
 
-        function deleteLecture(subId, code) {
-            if (!confirm(`هل أنت متأكد من حذف هذه المحاضرة؟`)) return;
-            delete portalData.subjects[subId].lectures[code];
-            localStorage.setItem('smart_portal_master_data', JSON.stringify(portalData));
-            loadAdminPanel();
+            // الامتحانات
+            html += `<h4 style="margin: 1rem 0 8px; color: var(--purple);">📝 الامتحانات (${cData.exams.length}):</h4>`;
+            cData.exams.forEach((ex, idx) => {
+                html += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
+                        <span>${ex.subName} - ${ex.type} (${ex.date})</span>
+                        <button class="btn-danger" onclick="deleteItem('exams', ${idx})">حذف</button>
+                    </div>
+                `;
+            });
+
+            // الجدول
+            html += `<h4 style="margin: 1rem 0 8px; color: var(--success);">🗓️ حصص الجدول (${cData.schedule.length}):</h4>`;
+            cData.schedule.forEach((sc, idx) => {
+                html += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
+                        <span>${sc.day} | ${sc.time} | ${sc.subject}</span>
+                        <button class="btn-danger" onclick="deleteItem('schedule', ${idx})">حذف</button>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
         }
 
         function deleteSubject(subId) {
-            if (!confirm(`هل أنت متأكد من حذف هذه المادة وكل محاضراتها؟`)) return;
-            delete portalData.subjects[subId];
-            localStorage.setItem('smart_portal_master_data', JSON.stringify(portalData));
-            loadAdminPanel();
+            if (!confirm('حذف المادة وكل محاضراتها؟')) return;
+            delete getAdminTargetCourse().subjects[subId];
+            saveDB();
+            refreshAdminDropdowns();
         }
 
-        function logout() {
-            goHome();
+        function deleteDailyLog(subId, idx) {
+            getAdminTargetCourse().subjects[subId].dailyLogs.splice(idx, 1);
+            saveDB();
+            refreshAdminDropdowns();
         }
 
-        renderHomeSubjects();
+        function deleteItem(listKey, idx) {
+            getAdminTargetCourse()[listKey].splice(idx, 1);
+            saveDB();
+            refreshAdminDropdowns();
+        }
+
+        // تصدير واستيراد البيانات
+        function exportPortalData() {
+            const jsonStr = JSON.stringify(db);
+            navigator.clipboard.writeText(jsonStr).then(() => {
+                showToast('تم النسخ 📋', 'تم نسخ كود البيانات بالكامل للحافظة، تكدر تحفظه أو تنقله');
+            });
+        }
+
+        function importPortalData() {
+            const pasted = prompt('الصق كود البيانات (JSON) هنا لاستعادته:');
+            if (!pasted) return;
+            try {
+                const parsed = JSON.parse(pasted);
+                if (parsed.stage1 && parsed.stage2) {
+                    db = parsed;
+                    saveDB();
+                    refreshAdminDropdowns();
+                    showToast('تم الاستيراد ✅', 'تم تحديث بيانات المنصة بنجاح');
+                } else {
+                    alert('صيغة البيانات غير صحيحة!');
+                }
+            } catch (e) {
+                alert('حدث خطأ في قراءة الكود، تأكد من نسخه بالكامل.');
+            }
+        }
     </script>
 </body>
 </html>
