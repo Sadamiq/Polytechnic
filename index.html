@@ -129,6 +129,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            text-decoration: none;
         }
 
         .btn-icon:hover {
@@ -141,8 +142,19 @@
             flex: 1;
             width: 100%;
             max-width: 980px;
-            margin: 2rem auto;
+            margin: 1.8rem auto;
             padding: 0 1.2rem;
+        }
+
+        .top-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
         }
 
         .breadcrumb {
@@ -150,9 +162,6 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 1.2rem;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
         }
 
         .breadcrumb span.crumb-link {
@@ -179,6 +188,15 @@
         @keyframes slideFadeIn {
             from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quick-links-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
         }
 
         .grid-cards {
@@ -253,6 +271,7 @@
             border-radius: 12px;
             font-size: 0.8rem;
             font-weight: 700;
+            display: inline-block;
         }
 
         .badge-success {
@@ -262,6 +281,7 @@
             border-radius: 12px;
             font-size: 0.8rem;
             font-weight: 700;
+            display: inline-block;
         }
 
         .badge-danger {
@@ -271,6 +291,7 @@
             border-radius: 12px;
             font-size: 0.8rem;
             font-weight: 700;
+            display: inline-block;
         }
 
         .timeline-item {
@@ -304,6 +325,8 @@
             align-items: center;
             gap: 5px;
             margin-top: 10px;
+            border: none;
+            cursor: pointer;
         }
 
         .btn-link:hover {
@@ -362,17 +385,25 @@
 
         .btn-danger:hover { background: var(--danger); color: white; }
 
+        .btn-edit {
+            background: rgba(59, 130, 246, 0.16);
+            color: var(--accent);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .btn-edit:hover { background: var(--accent); color: white; }
+
         .publish-banner {
             background: rgba(16, 185, 129, 0.12);
             border: 1px solid var(--success);
             border-radius: 18px;
-            padding: 1.2rem;
+            padding: 1.3rem;
             margin-bottom: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
         }
 
         .overlay-modal {
@@ -393,9 +424,11 @@
             border-radius: 24px;
             padding: 2rem;
             text-align: center;
-            max-width: 400px;
+            max-width: 460px;
             width: 100%;
             box-shadow: var(--shadow);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .schedule-table {
@@ -436,14 +469,18 @@
     </header>
 
     <main>
-        <div class="breadcrumb" id="breadcrumbNav">
-            <span class="crumb-link" onclick="goStages()">الرئيسية (المراحل الدراسية)</span>
+        <div class="top-meta-bar">
+            <div class="breadcrumb" id="breadcrumbNav">
+                <span class="crumb-link" onclick="goStages()">الرئيسية (المراحل الدراسية)</span>
+            </div>
+            <div id="lastUpdatedLabel">🕒 آخر تحديث: جاري التحميل...</div>
         </div>
 
         <!-- 1. اختيار المرحلة الدراسية -->
         <section id="stagesView" class="card">
             <h2>🎓 اختر مرحلتك الدراسية</h2>
             <p style="color: var(--text-secondary); margin-top: 5px;">تصفح المواد، السجل اليومي للمحاضرات، التبليغات، والامتحانات الشهرية مباشرة</p>
+
             <div class="grid-cards">
                 <div class="select-card" onclick="selectStage('stage1', 'المرحلة الأولى')">
                     <span class="badge">Stage 1</span>
@@ -466,6 +503,8 @@
                     <p style="color: var(--text-secondary); font-size: 0.88rem;">الكورس الأول والكورس الثاني</p>
                 </div>
             </div>
+
+            <div id="quickLinksSection" class="quick-links-box hidden"></div>
         </section>
 
         <!-- 2. اختيار الكورس -->
@@ -543,7 +582,10 @@
             </div>
 
             <div>
-                <h3 style="margin-bottom: 0.8rem; font-size: 1.1rem;">📅 السجل اليومي للمحاضرات (شنو أخذنا اليوم)</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 0.8rem;">
+                    <h3 style="font-size: 1.1rem;">📅 السجل اليومي للمحاضرات (شنو أخذنا اليوم)</h3>
+                    <input type="text" id="logSearchInput" placeholder="🔍 ابحث عن موضوع أو واجب أو تاريخ..." oninput="renderDailyLogsFiltered()" style="max-width: 280px; padding: 9px 14px; font-size: 0.88rem;">
+                </div>
                 <div id="subjectDailyLogsList"></div>
             </div>
         </section>
@@ -567,16 +609,51 @@
 
         <!-- 6. لوحة تحكم المدير الشاملة -->
         <section id="adminPanelView" class="hidden">
-            <!-- شريط النشر السحابي السريع عبر GitHub data.json -->
+            <!-- شريط النشر المباشر لـ GitHub + الربط -->
             <div class="publish-banner">
-                <div>
-                    <strong style="color: var(--success); font-size: 1.05rem; display: block;">☁️ نشر التعديلات للطلاب (GitHub data.json)</strong>
-                    <span style="color: var(--text-secondary); font-size: 0.86rem;">بعد إضافة أو تعديل أي مادة، انسخ الكود من هنا والصقه بملف data.json في مستودعك</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 1rem;">
+                    <div>
+                        <strong style="color: var(--success); font-size: 1.08rem; display: block;">☁️ نشر التعديلات إلى Sadamiq/Polytechnic (data.json)</strong>
+                        <span style="color: var(--text-secondary); font-size: 0.86rem;">انشر مباشرة بضغطة زر بعد حفظ Token أو انسخ كود data.json يدوياً</span>
+                    </div>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn-primary" style="width: auto; background: var(--success); padding: 10px 16px;" onclick="publishDirectlyToGitHub()">🚀 نشر مباشر لـ GitHub</button>
+                        <button class="btn-icon" onclick="exportPortalData()">📤 نسخ كود data.json</button>
+                        <button class="btn-icon" onclick="syncFromGitHub(true)">🔄 جلب النسخة الرسمية</button>
+                    </div>
                 </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <button class="btn-primary" style="width: auto; background: var(--success); padding: 10px 16px;" onclick="exportPortalData()">📤 نسخ كود data.json للنشر</button>
-                    <button class="btn-icon" onclick="syncFromGitHub(true)">🔄 جلب النسخة الرسمية الحالية</button>
-                </div>
+
+                <details style="background: var(--bg-secondary); padding: 12px; border-radius: 14px; border: 1px solid var(--border);">
+                    <summary style="cursor: pointer; font-weight: 700; font-size: 0.9rem; color: var(--accent);">⚙️ إعدادات النشر التلقائي المباشر (GitHub Token)</summary>
+                    <div style="margin-top: 10px;">
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 8px;">
+                            المستودع المحدد: <strong>Sadamiq/Polytechnic</strong> • الملف: <strong>data.json</strong>. أدخل رمز GitHub Personal Access Token (بصلاحية Contents Read & Write) ليُحفظ محلياً بجهازك فقط.
+                        </p>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <input type="password" id="ghTokenInput" placeholder="الصق GitHub Token هنا (ghp_...)" style="flex: 3; min-width: 200px;">
+                            <button type="button" class="btn-icon" onclick="saveGitHubToken()" style="flex: 1; justify-content: center;">💾 حفظ الرمز</button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- الروابط الرسمية للقسم -->
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">🔗 الروابط الرسمية للقسم (تلكرام / كروب / موقع)</h3>
+                <form onsubmit="adminAddQuickLink(event)">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>اسم الزر (مثال: قناة القسم الرسمية)</label>
+                            <input type="text" id="quickLinkLabel" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الرابط (https://...)</label>
+                            <input type="url" id="quickLinkUrl" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">إضافة رابط رسمي ➕</button>
+                </form>
+                <div id="adminQuickLinksList" style="margin-top: 1rem;"></div>
             </div>
 
             <!-- اختيار المرحلة والكورس -->
@@ -608,7 +685,7 @@
                 <form onsubmit="adminAddSubject(event)">
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                         <div class="form-group">
-                            <label>اسم المادة (مثال: أسس الهندسة الكهربائية)</label>
+                            <label>اسم المادة</label>
                             <input type="text" id="newSubName" required>
                         </div>
                         <div class="form-group">
@@ -640,7 +717,7 @@
                     </div>
                     <div class="form-group">
                         <label>عنوان المحاضرة أو الموضوع</label>
-                        <input type="text" id="logTopic" placeholder="مثال: المحاضرة الثالثة - قوانين كيرشوف" required>
+                        <input type="text" id="logTopic" placeholder="مثال: المحاضرة الثالثة - الخلايا الكهروضوئية" required>
                     </div>
                     <div class="form-group">
                         <label>شنو أخذنا وشرحنا اليوم بالتفصيل؟</label>
@@ -649,14 +726,14 @@
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                         <div class="form-group">
                             <label>واجب بيتي أو تقرير (اختياري)</label>
-                            <input type="text" id="logHomework" placeholder="مثال: حل تمارين صفحة 15 ليوم الأربعاء">
+                            <input type="text" id="logHomework" placeholder="مثال: حل المسائل ص 12">
                         </div>
                         <div class="form-group">
                             <label>رابط ملف PDF أو فيديو (اختياري)</label>
                             <input type="url" id="logLink" placeholder="https://...">
                         </div>
                     </div>
-                    <button type="submit" class="btn-primary">نشر في السجل اليومي للمادة 📅</button>
+                    <button type="submit" class="btn-primary">حفظ في السجل اليومي للمادة 📅</button>
                 </form>
             </div>
 
@@ -671,11 +748,11 @@
                         </div>
                         <div class="form-group">
                             <label>اسم الملزمة / المصدر</label>
-                            <input type="text" id="resTitle" placeholder="مثال: ملزمة الفصل الأول كاملة PDF" required>
+                            <input type="text" id="resTitle" required>
                         </div>
                         <div class="form-group">
                             <label>الرابط</label>
-                            <input type="url" id="resUrl" placeholder="https://..." required>
+                            <input type="url" id="resUrl" required>
                         </div>
                     </div>
                     <button type="submit" class="btn-primary">إضافة الملزمة للمادة 📎</button>
@@ -688,13 +765,13 @@
                 <form onsubmit="adminAddAnnouncement(event)">
                     <div class="form-group">
                         <label>عنوان التبليغ</label>
-                        <input type="text" id="annTitle" placeholder="مثال: تبليغ بخصوص المختبر / تأجيل محاضرة" required>
+                        <input type="text" id="annTitle" required>
                     </div>
                     <div class="form-group">
                         <label>نص التبليغ</label>
                         <textarea id="annBody" rows="2" required></textarea>
                     </div>
-                    <button type="submit" class="btn-primary" style="background: var(--warning); color: #000;">نشر التبليغ 📢</button>
+                    <button type="submit" class="btn-primary" style="background: var(--warning); color: #000;">حفظ التبليغ 📢</button>
                 </form>
             </div>
 
@@ -705,7 +782,7 @@
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
                         <div class="form-group">
                             <label>اسم المادة</label>
-                            <input type="text" id="examSubName" placeholder="مثال: الرياضيات" required>
+                            <input type="text" id="examSubName" required>
                         </div>
                         <div class="form-group">
                             <label>نوع الامتحان</label>
@@ -723,7 +800,7 @@
                     </div>
                     <div class="form-group">
                         <label>المادة الداخلة بالامتحان / ملاحظات</label>
-                        <input type="text" id="examNotes" placeholder="مثال: من بداية الملزمة إلى صفحة 24" required>
+                        <input type="text" id="examNotes" required>
                     </div>
                     <button type="submit" class="btn-primary" style="background: var(--purple);">إضافة للجدول الامتحاني 📝</button>
                 </form>
@@ -757,9 +834,9 @@
                 </form>
             </div>
 
-            <!-- إدارة وحذف البيانات الحالية -->
+            <!-- إدارة وتعديل وحذف البيانات الحالية -->
             <div class="card">
-                <h3 style="margin-bottom: 1rem;">🗂️ إدارة المحتوى الحالي</h3>
+                <h3 style="margin-bottom: 1rem;">🗂️ إدارة وتعديل المحتوى الحالي</h3>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem;">
                     <button class="btn-icon" onclick="exportPortalData()">📤 نسخ كود data.json</button>
                     <button class="btn-icon" onclick="importPortalData()">📥 استيراد كود JSON يدوياً</button>
@@ -768,6 +845,18 @@
             </div>
         </section>
     </main>
+
+    <!-- نافذة تعديل أي عنصر -->
+    <div id="editModal" class="overlay-modal hidden">
+        <div class="status-card" style="text-align: right;">
+            <h3 style="margin-bottom: 1rem; text-align: center;">✏️ تعديل المحتوى</h3>
+            <div id="editModalFields"></div>
+            <div style="display: flex; gap: 10px; margin-top: 1.2rem;">
+                <button type="button" class="btn-primary" onclick="saveEditModal()">حفظ التعديل ✓</button>
+                <button type="button" class="btn-icon" onclick="closeEditModal()" style="justify-content: center;">إلغاء</button>
+            </div>
+        </div>
+    </div>
 
     <!-- نافذة إشعار سريع -->
     <div id="toastModal" class="overlay-modal hidden">
@@ -781,7 +870,12 @@
     <script>
         const ADMIN_USER = '7moda';
         const ADMIN_PASS = '@iraqbmw2006';
+        const GH_OWNER = 'Sadamiq';
+        const GH_REPO = 'Polytechnic';
+        const GH_FILE_PATH = 'data.json';
+
         let isAdminLoggedIn = false;
+        let editContext = null;
 
         function getEmptyCourseData() {
             return { subjects: {}, announcements: [], exams: [], schedule: [] };
@@ -789,6 +883,8 @@
 
         function getDefaultFallbackData() {
             return {
+                lastUpdated: '',
+                quickLinks: [],
                 stage1: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
                 stage2: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
                 stage3: { course1: getEmptyCourseData(), course2: getEmptyCourseData() },
@@ -798,33 +894,65 @@
 
         let db = getDefaultFallbackData();
 
-        // جلب البيانات تلقائياً من ملف data.json الموجود بجانب index.html
-        async function syncFromGitHub(forceResetDraft = false) {
-            try {
-                // إذا المدير عنده مسودة تعديل محلية ولم يطلب تصفيرها، نستخدم مسودته أثناء وضع الإدارة فقط
-                const localDraft = localStorage.getItem('renewable_admin_draft');
-                if (isAdminLoggedIn && localDraft && !forceResetDraft) {
-                    db = JSON.parse(localDraft);
-                    refreshAdminDropdowns();
-                    return;
-                }
+        function formatNowArabic() {
+            const now = new Date();
+            const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+            const dayName = days[now.getDay()];
+            const dateStr = now.toISOString().split('T')[0];
+            const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
+            return `${dayName} ${dateStr} — ${timeStr}`;
+        }
 
-                const response = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        function updateLastUpdatedDisplay() {
+            const el = document.getElementById('lastUpdatedLabel');
+            if (db.lastUpdated) {
+                el.textContent = `🕒 آخر تحديث: ${db.lastUpdated}`;
+            } else {
+                el.textContent = `🕒 متزامن مع data.json`;
+            }
+        }
+
+        function renderQuickLinks() {
+            const box = document.getElementById('quickLinksSection');
+            const links = db.quickLinks || [];
+            if (links.length === 0) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            box.classList.remove('hidden');
+            box.innerHTML = `<span style="width: 100%; font-size: 0.85rem; color: var(--text-secondary); font-weight: 700;">🔗 روابط القسم السريعة:</span>` +
+                links.map(l => `<a href="${l.url}" target="_blank" class="btn-icon">↗ ${l.label}</a>`).join('');
+        }
+
+        async function syncFromGitHub(forceResetDraft = false) {
+            const localDraft = localStorage.getItem('renewable_admin_draft');
+            if (isAdminLoggedIn && localDraft && !forceResetDraft) {
+                db = JSON.parse(localDraft);
+                updateLastUpdatedDisplay();
+                refreshAdminDropdowns();
+                return;
+            }
+
+            try {
+                const response = await fetch(`./${GH_FILE_PATH}?t=` + Date.now(), { cache: 'no-store' });
                 if (response.ok) {
                     const remoteData = await response.json();
                     if (remoteData && remoteData.stage1) {
-                        db = remoteData;
+                        db = Object.assign(getDefaultFallbackData(), remoteData);
                         if (forceResetDraft) {
                             localStorage.removeItem('renewable_admin_draft');
-                            showToast('تمت المزامنة 🔄', 'تم جلب أحدث نسخة من ملف data.json');
+                            showToast('تمت المزامنة 🔄', 'تم جلب أحدث نسخة من data.json');
                         }
                     }
                 }
             } catch (err) {
-                console.warn('تعذر قراءة data.json، يتم استخدام البيانات الافتراضية:', err);
+                console.warn('تعذر قراءة data.json:', err);
             }
 
-            // تحديث الواجهة المفتوحة حالياً
+            updateLastUpdatedDisplay();
+            renderQuickLinks();
+
             if (isAdminLoggedIn) {
                 refreshAdminDropdowns();
             } else if (currentSubjectId && currentStage && currentCourse) {
@@ -835,7 +963,70 @@
         }
 
         function saveDraftDB() {
+            db.lastUpdated = formatNowArabic();
             localStorage.setItem('renewable_admin_draft', JSON.stringify(db));
+            updateLastUpdatedDisplay();
+        }
+
+        function saveGitHubToken() {
+            const token = document.getElementById('ghTokenInput').value.trim();
+            if (!token) return alert('أدخل الرمز أولاً');
+            localStorage.setItem('gh_portal_token', token);
+            showToast('تم حفظ الرمز 💾', 'تم حفظ رمز GitHub بنجاح على جهازك');
+        }
+
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        async function publishDirectlyToGitHub() {
+            const token = (document.getElementById('ghTokenInput').value || localStorage.getItem('gh_portal_token') || '').trim();
+            if (!token) {
+                alert('أدخل GitHub Token أولاً من قسم «إعدادات النشر التلقائي المباشر» بالأعلى.');
+                return;
+            }
+
+            db.lastUpdated = formatNowArabic();
+            saveDraftDB();
+
+            const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE_PATH}`;
+            try {
+                let sha = null;
+                const getRes = await fetch(apiUrl, {
+                    headers: { 'Authorization': `token ${token}`, 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (getRes.ok) {
+                    const fileInfo = await getRes.json();
+                    sha = fileInfo.sha;
+                }
+
+                const contentStr = JSON.stringify(db, null, 2);
+                const bodyPayload = {
+                    message: `Update portal data (${db.lastUpdated})`,
+                    content: utf8ToBase64(contentStr)
+                };
+                if (sha) bodyPayload.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${token}`,
+                        'Accept': 'application/vnd.github.v3+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (putRes.ok) {
+                    localStorage.removeItem('renewable_admin_draft');
+                    showToast('تم النشر للطلاب 🚀', 'تم تحديث ملف data.json في Sadamiq/Polytechnic بنجاح');
+                } else {
+                    const errData = await putRes.json();
+                    alert('تعذر النشر المباشر: ' + (errData.message || putRes.status));
+                }
+            } catch (e) {
+                alert('حدث خطأ أثناء الاتصال بـ GitHub API.');
+            }
         }
 
         let currentStage = null;
@@ -902,6 +1093,7 @@
             currentSubjectId = null;
             hideAllViews();
             document.getElementById('stagesView').classList.remove('hidden');
+            renderQuickLinks();
             updateBreadcrumb();
         }
 
@@ -945,6 +1137,19 @@
                 document.getElementById(id).classList.add('hidden');
             });
             document.getElementById('tab-' + tabName).classList.remove('hidden');
+        }
+
+        function getExamCountdownBadge(dateStr) {
+            if (!dateStr) return '';
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const examDate = new Date(dateStr + 'T00:00:00');
+            const diffDays = Math.round((examDate - today) / (1000 * 60 * 60 * 24));
+
+            if (diffDays < 0) return `<span class="badge">انتهى</span>`;
+            if (diffDays === 0) return `<span class="badge-danger">🔥 اليوم!</span>`;
+            if (diffDays === 1) return `<span class="badge-danger">⏳ غداً</span>`;
+            return `<span class="badge-warning">⏳ بعد ${diffDays} أيام</span>`;
         }
 
         function renderCourseDashboard() {
@@ -1003,7 +1208,10 @@
                                     <span class="badge-danger">${ex.type}</span>
                                     <strong style="font-size: 1.1rem; margin-right: 8px;">📝 ${ex.subName}</strong>
                                 </div>
-                                <span class="badge-warning">📅 التاريخ: ${ex.date}</span>
+                                <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                                    ${getExamCountdownBadge(ex.date)}
+                                    <span class="badge-warning">📅 ${ex.date}</span>
+                                </div>
                             </div>
                             <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 5px;">📌 المادة المطلوبة: ${ex.notes}</p>
                         </div>
@@ -1038,6 +1246,7 @@
             const sub = db[currentStage][currentCourse].subjects[subId];
             hideAllViews();
             document.getElementById('subjectDetailView').classList.remove('hidden');
+            document.getElementById('logSearchInput').value = '';
             updateBreadcrumb();
 
             document.getElementById('subDetailBadge').textContent = `${currentStageName} • ${currentCourseName}`;
@@ -1059,27 +1268,60 @@
                 });
             }
 
-            const logsList = document.getElementById('subjectDailyLogsList');
-            if (!sub.dailyLogs || sub.dailyLogs.length === 0) {
-                logsList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">لا توجد محاضرات يومية مسجلة لهذه المادة حتى الآن.</p>';
-            } else {
-                logsList.innerHTML = '';
-                [...sub.dailyLogs].reverse().forEach(log => {
-                    logsList.innerHTML += `
-                        <div class="timeline-item">
-                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-                                <span class="badge-success">🗓️ يوم ${log.dayName} — ${log.date}</span>
-                            </div>
-                            <h4 style="font-size: 1.08rem; margin-bottom: 6px; color: var(--text-primary);">${log.topic}</h4>
-                            <p style="color: var(--text-secondary); line-height: 1.65; white-space: pre-line;">${log.summary}</p>
-                            ${log.homework ? `<div class="homework-box">✍️ <strong>واجب / مطلوب:</strong> ${log.homework}</div>` : ''}
-                            ${log.link ? `<a href="${log.link}" target="_blank" class="btn-link">🔗 فتح رابط أو ملف المحاضرة ↗</a>` : ''}
-                        </div>
-                    `;
-                });
-            }
+            renderDailyLogsFiltered();
         }
 
+        function renderDailyLogsFiltered() {
+            const sub = db[currentStage][currentCourse].subjects[currentSubjectId];
+            const query = (document.getElementById('logSearchInput').value || '').trim().toLowerCase();
+            const logsList = document.getElementById('subjectDailyLogsList');
+            const logs = sub.dailyLogs || [];
+
+            const filtered = [...logs].reverse().filter(log => {
+                if (!query) return true;
+                const hay = `${log.dayName} ${log.date} ${log.topic} ${log.summary} ${log.homework || ''}`.toLowerCase();
+                return hay.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                logsList.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">لا توجد محاضرات مطابقة للبحث أو مضافة بعد.</p>';
+                return;
+            }
+
+            logsList.innerHTML = '';
+            filtered.forEach(log => {
+                logsList.innerHTML += `
+                    <div class="timeline-item">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                            <span class="badge-success">🗓️ يوم ${log.dayName} — ${log.date}</span>
+                            <button type="button" class="btn-icon" style="padding: 5px 10px; font-size: 0.8rem;" onclick="copyLogSummary('${encodeURIComponent(sub.name)}', '${encodeURIComponent(log.dayName)}', '${encodeURIComponent(log.date)}', '${encodeURIComponent(log.topic)}', '${encodeURIComponent(log.summary)}', '${encodeURIComponent(log.homework || '')}')">📋 نسخ ملخص اليوم</button>
+                        </div>
+                        <h4 style="font-size: 1.08rem; margin-bottom: 6px; color: var(--text-primary);">${log.topic}</h4>
+                        <p style="color: var(--text-secondary); line-height: 1.65; white-space: pre-line;">${log.summary}</p>
+                        ${log.homework ? `<div class="homework-box">✍️ <strong>واجب / مطلوب:</strong> ${log.homework}</div>` : ''}
+                        ${log.link ? `<a href="${log.link}" target="_blank" class="btn-link">🔗 فتح رابط أو ملف المحاضرة ↗</a>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        function copyLogSummary(subEnc, dayEnc, dateEnc, topicEnc, sumEnc, hwEnc) {
+            const subName = decodeURIComponent(subEnc);
+            const dayName = decodeURIComponent(dayEnc);
+            const dateStr = decodeURIComponent(dateEnc);
+            const topic = decodeURIComponent(topicEnc);
+            const summary = decodeURIComponent(sumEnc);
+            const homework = decodeURIComponent(hwEnc);
+
+            let text = `📚 *${subName}*\n🗓️ يوم ${dayName} (${dateStr})\n📌 *الموضوع:* ${topic}\n\n📝 *شنو أخذنا اليوم:*\n${summary}`;
+            if (homework) text += `\n\n✍️ *واجب / مطلوب:* ${homework}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('تم النسخ 📋', 'ملخص اليوم جاهز للصق في كروب الطلاب');
+            });
+        }
+
+        // نظام المدير
         function showAdminLogin() {
             hideAllViews();
             document.getElementById('adminLoginView').classList.remove('hidden');
@@ -1092,7 +1334,10 @@
             if (u === ADMIN_USER && p === ADMIN_PASS) {
                 isAdminLoggedIn = true;
                 const localDraft = localStorage.getItem('renewable_admin_draft');
-                if (localDraft) db = JSON.parse(localDraft);
+                if (localDraft) db = Object.assign(getDefaultFallbackData(), JSON.parse(localDraft));
+
+                const savedToken = localStorage.getItem('gh_portal_token') || '';
+                document.getElementById('ghTokenInput').value = savedToken;
 
                 hideAllViews();
                 document.getElementById('adminPanelView').classList.remove('hidden');
@@ -1100,6 +1345,7 @@
                 document.getElementById('logoutBtn').classList.remove('hidden');
                 document.getElementById('logDate').valueAsDate = new Date();
                 updateDayNamePreview();
+                updateLastUpdatedDisplay();
                 refreshAdminDropdowns();
                 showToast('أهلاً بك أيها المدير 👑', 'تم فتح لوحة التحكم بنجاح');
             } else {
@@ -1133,7 +1379,41 @@
             return db[st][cr];
         }
 
+        function adminAddQuickLink(e) {
+            e.preventDefault();
+            const label = document.getElementById('quickLinkLabel').value.trim();
+            const url = document.getElementById('quickLinkUrl').value.trim();
+            if (!db.quickLinks) db.quickLinks = [];
+            db.quickLinks.push({ label, url });
+            saveDraftDB();
+            e.target.reset();
+            renderAdminQuickLinks();
+            showToast('تمت الإضافة 🔗', 'أضيف الرابط الرسمي للقسم');
+        }
+
+        function deleteQuickLink(idx) {
+            db.quickLinks.splice(idx, 1);
+            saveDraftDB();
+            renderAdminQuickLinks();
+        }
+
+        function renderAdminQuickLinks() {
+            const list = document.getElementById('adminQuickLinksList');
+            const links = db.quickLinks || [];
+            if (links.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.85rem;">لا توجد روابط رسمية مضافة حالياً.</p>';
+                return;
+            }
+            list.innerHTML = links.map((l, i) => `
+                <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-primary); padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.88rem;">
+                    <span><strong>${l.label}</strong> — ${l.url}</span>
+                    <button class="btn-danger" onclick="deleteQuickLink(${i})">حذف</button>
+                </div>
+            `).join('');
+        }
+
         function refreshAdminDropdowns() {
+            renderAdminQuickLinks();
             const cData = getAdminTargetCourse();
             const subKeys = Object.keys(cData.subjects || {});
             const logSelect = document.getElementById('logSubSelect');
@@ -1160,7 +1440,7 @@
             saveDraftDB();
             e.target.reset();
             refreshAdminDropdowns();
-            showToast('تمت الإضافة 📚', `أضيفت المادة (${name}) — لا تنس نسخ كود data.json لنشرها للطلاب`);
+            showToast('تمت الإضافة 📚', `أضيفت مادة (${name})`);
         }
 
         function adminAddDailyLog(e) {
@@ -1185,7 +1465,7 @@
             document.getElementById('logDate').valueAsDate = new Date();
             updateDayNamePreview();
             refreshAdminDropdowns();
-            showToast('تم الحفظ 📅', `سُجلت محاضرة يوم ${dayName} — اضغط نسخ كود data.json للنشر`);
+            showToast('تم الحفظ 📅', `سُجلت محاضرة يوم ${dayName}`);
         }
 
         function adminAddResource(e) {
@@ -1243,6 +1523,92 @@
             showToast('تم الحفظ 🗓️', 'تم إضافة الحصة للجدول');
         }
 
+        // نافذة التعديل الموحدة
+        function openEditSubject(subId) {
+            const sub = getAdminTargetCourse().subjects[subId];
+            editContext = { type: 'subject', subId };
+            document.getElementById('editModalFields').innerHTML = `
+                <div class="form-group"><label>اسم المادة</label><input type="text" id="edit_subName" value="${sub.name.replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>أستاذ المادة</label><input type="text" id="edit_subTeacher" value="${(sub.teacher || '').replace(/"/g, '&quot;')}"></div>
+            `;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function openEditLog(subId, idx) {
+            const log = getAdminTargetCourse().subjects[subId].dailyLogs[idx];
+            editContext = { type: 'log', subId, idx };
+            document.getElementById('editModalFields').innerHTML = `
+                <div class="form-group"><label>التاريخ</label><input type="date" id="edit_logDate" value="${log.date}"></div>
+                <div class="form-group"><label>الموضوع</label><input type="text" id="edit_logTopic" value="${log.topic.replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>شنو أخذنا اليوم</label><textarea id="edit_logSummary" rows="3">${log.summary}</textarea></div>
+                <div class="form-group"><label>واجب / مطلوب</label><input type="text" id="edit_logHomework" value="${(log.homework || '').replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>الرابط</label><input type="url" id="edit_logLink" value="${(log.link || '').replace(/"/g, '&quot;')}"></div>
+            `;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function openEditAnnouncement(idx) {
+            const ann = getAdminTargetCourse().announcements[idx];
+            editContext = { type: 'announcement', idx };
+            document.getElementById('editModalFields').innerHTML = `
+                <div class="form-group"><label>عنوان التبليغ</label><input type="text" id="edit_annTitle" value="${ann.title.replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>نص التبليغ</label><textarea id="edit_annBody" rows="3">${ann.body}</textarea></div>
+            `;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function openEditExam(idx) {
+            const ex = getAdminTargetCourse().exams[idx];
+            editContext = { type: 'exam', idx };
+            document.getElementById('editModalFields').innerHTML = `
+                <div class="form-group"><label>اسم المادة</label><input type="text" id="edit_examSub" value="${ex.subName.replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>نوع الامتحان</label><input type="text" id="edit_examType" value="${ex.type.replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>التاريخ</label><input type="date" id="edit_examDate" value="${ex.date}"></div>
+                <div class="form-group"><label>الملاحظات</label><input type="text" id="edit_examNotes" value="${ex.notes.replace(/"/g, '&quot;')}"></div>
+            `;
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+
+        function closeEditModal() {
+            editContext = null;
+            document.getElementById('editModal').classList.add('hidden');
+        }
+
+        function saveEditModal() {
+            if (!editContext) return;
+            const cData = getAdminTargetCourse();
+
+            if (editContext.type === 'subject') {
+                const sub = cData.subjects[editContext.subId];
+                sub.name = document.getElementById('edit_subName').value.trim();
+                sub.teacher = document.getElementById('edit_subTeacher').value.trim();
+            } else if (editContext.type === 'log') {
+                const log = cData.subjects[editContext.subId].dailyLogs[editContext.idx];
+                const newDate = document.getElementById('edit_logDate').value;
+                log.date = newDate;
+                log.dayName = getArabicDayName(newDate);
+                log.topic = document.getElementById('edit_logTopic').value.trim();
+                log.summary = document.getElementById('edit_logSummary').value.trim();
+                log.homework = document.getElementById('edit_logHomework').value.trim();
+                log.link = document.getElementById('edit_logLink').value.trim();
+            } else if (editContext.type === 'announcement') {
+                const ann = cData.announcements[editContext.idx];
+                ann.title = document.getElementById('edit_annTitle').value.trim();
+                ann.body = document.getElementById('edit_annBody').value.trim();
+            } else if (editContext.type === 'exam') {
+                const ex = cData.exams[editContext.idx];
+                ex.subName = document.getElementById('edit_examSub').value.trim();
+                ex.type = document.getElementById('edit_examType').value.trim();
+                ex.date = document.getElementById('edit_examDate').value;
+                ex.notes = document.getElementById('edit_examNotes').value.trim();
+            }
+
+            saveDraftDB();
+            closeEditModal();
+            refreshAdminDropdowns();
+            showToast('تم التعديل ✓', 'تم تحديث البيانات بنجاح');
+        }
+
         function renderAdminCurrentContent() {
             const cData = getAdminTargetCourse();
             const container = document.getElementById('adminCurrentContentList');
@@ -1256,17 +1622,23 @@
                 subKeys.forEach(sId => {
                     const s = cData.subjects[sId];
                     let logsHtml = (s.dailyLogs || []).map((l, idx) => `
-                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; background: var(--bg-primary); border-radius: 8px; margin-top: 6px; font-size: 0.85rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 6px 10px; background: var(--bg-primary); border-radius: 8px; margin-top: 6px; font-size: 0.85rem;">
                             <span>📅 ${l.dayName} (${l.date}) - ${l.topic}</span>
-                            <button class="btn-danger" onclick="deleteDailyLog('${sId}', ${idx})">حذف السجل</button>
+                            <div style="display: flex; gap: 6px;">
+                                <button class="btn-edit" onclick="openEditLog('${sId}', ${idx})">تعديل</button>
+                                <button class="btn-danger" onclick="deleteDailyLog('${sId}', ${idx})">حذف</button>
+                            </div>
                         </div>
                     `).join('');
 
                     html += `
                         <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
                                 <strong>📖 ${s.name}</strong>
-                                <button class="btn-danger" onclick="deleteSubject('${sId}')">حذف المادة 🗑️</button>
+                                <div style="display: flex; gap: 6px;">
+                                    <button class="btn-edit" onclick="openEditSubject('${sId}')">تعديل المادة</button>
+                                    <button class="btn-danger" onclick="deleteSubject('${sId}')">حذف 🗑️</button>
+                                </div>
                             </div>
                             ${logsHtml}
                         </div>
@@ -1277,9 +1649,12 @@
             html += `<h4 style="margin: 1rem 0 8px; color: var(--warning);">📢 التبليغات (${(cData.announcements || []).length}):</h4>`;
             (cData.announcements || []).forEach((a, idx) => {
                 html += `
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
                         <span>${a.title} (${a.date})</span>
-                        <button class="btn-danger" onclick="deleteItem('announcements', ${idx})">حذف</button>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn-edit" onclick="openEditAnnouncement(${idx})">تعديل</button>
+                            <button class="btn-danger" onclick="deleteItem('announcements', ${idx})">حذف</button>
+                        </div>
                     </div>
                 `;
             });
@@ -1287,9 +1662,12 @@
             html += `<h4 style="margin: 1rem 0 8px; color: var(--purple);">📝 الامتحانات (${(cData.exams || []).length}):</h4>`;
             (cData.exams || []).forEach((ex, idx) => {
                 html += `
-                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; background: var(--bg-secondary); padding: 10px; border-radius: 10px; margin-bottom: 6px;">
                         <span>${ex.subName} - ${ex.type} (${ex.date})</span>
-                        <button class="btn-danger" onclick="deleteItem('exams', ${idx})">حذف</button>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn-edit" onclick="openEditExam(${idx})">تعديل</button>
+                            <button class="btn-danger" onclick="deleteItem('exams', ${idx})">حذف</button>
+                        </div>
                     </div>
                 `;
             });
@@ -1327,9 +1705,10 @@
         }
 
         function exportPortalData() {
+            saveDraftDB();
             const jsonStr = JSON.stringify(db, null, 2);
             navigator.clipboard.writeText(jsonStr).then(() => {
-                showToast('تم النسخ بنجاح 📋', 'الآن افتح ملف data.json في GitHub وامسح القديم والصق هذا الكود');
+                showToast('تم النسخ بنجاح 📋', 'الآن الصق الكود في ملف data.json داخل Sadamiq/Polytechnic');
             });
         }
 
@@ -1339,7 +1718,7 @@
             try {
                 const parsed = JSON.parse(pasted);
                 if (parsed.stage1 && parsed.stage2) {
-                    db = parsed;
+                    db = Object.assign(getDefaultFallbackData(), parsed);
                     saveDraftDB();
                     refreshAdminDropdowns();
                     showToast('تم الاستيراد ✅', 'تم تحديث البيانات بنجاح');
@@ -1351,7 +1730,6 @@
             }
         }
 
-        // تحميل البيانات من السحاب عند فتح الصفحة مباشرة
         syncFromGitHub(false);
     </script>
 </body>
