@@ -928,7 +928,7 @@
         async function syncFromGitHub(forceResetDraft = false) {
             const localDraft = localStorage.getItem('renewable_admin_draft');
             if (isAdminLoggedIn && localDraft && !forceResetDraft) {
-                db = JSON.parse(localDraft);
+                db = Object.assign(getDefaultFallbackData(), JSON.parse(localDraft));
                 updateLastUpdatedDisplay();
                 refreshAdminDropdowns();
                 return;
@@ -1019,6 +1019,8 @@
 
                 if (putRes.ok) {
                     localStorage.removeItem('renewable_admin_draft');
+                    await syncFromGitHub(false);
+                    refreshAdminDropdowns();
                     showToast('تم النشر للطلاب 🚀', 'تم تحديث ملف data.json في Sadamiq/Polytechnic بنجاح');
                 } else {
                     const errData = await putRes.json();
@@ -1327,14 +1329,18 @@
             document.getElementById('adminLoginView').classList.remove('hidden');
         }
 
-        function handleAdminLogin(e) {
+        async function handleAdminLogin(e) {
             e.preventDefault();
             const u = document.getElementById('adminUser').value.trim();
             const p = document.getElementById('adminPass').value.trim();
             if (u === ADMIN_USER && p === ADMIN_PASS) {
                 isAdminLoggedIn = true;
                 const localDraft = localStorage.getItem('renewable_admin_draft');
-                if (localDraft) db = Object.assign(getDefaultFallbackData(), JSON.parse(localDraft));
+                if (localDraft) {
+                    db = Object.assign(getDefaultFallbackData(), JSON.parse(localDraft));
+                } else {
+                    await syncFromGitHub(false);
+                }
 
                 const savedToken = localStorage.getItem('gh_portal_token') || '';
                 document.getElementById('ghTokenInput').value = savedToken;
