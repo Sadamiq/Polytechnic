@@ -1,38 +1,52 @@
 {
+  "lastUpdated": "الأحد 2026-12-06 — ٠٩:١٣ م",
+  "quickLinks": [
+    {
+      "label": "قناة القسم الرسمية",
+      "url": "https://t.me/c/3365996828/102"
+    }
+  ],
   "stage1": {
     "course1": {
       "subjects": {
-        "sub_demo_1": {
-          "name": "مبادئ الطاقة المتجددة",
-          "teacher": "قسم الطاقة المتجددة",
+        "sub_1796579892303": {
+          "name": "دوائر كهربائية مستمرة (نظري)",
+          "teacher": "م.م. أميرة",
           "resources": [
             {
-              "title": "مفردات المنهج الدراسي للكورس الأول",
-              "url": "https://example.com"
+              "title": "ملزمة م.م. أميرة",
+              "url": "https://www.mediafire.com/file/4h8ljngnnfc9n62/الحقيبة_التعليمية_لمادة_الدوائر_الكهربائية_والقياسات(1).pdf/file"
             }
           ],
           "dailyLogs": [
             {
-              "id": "log_1",
-              "date": "2026-11-23",
-              "dayName": "الإثنين",
-              "topic": "المحاضرة الأولى: مقدمة في مصادر الطاقة",
-              "summary": "تم التعرف على أنواع الطاقة التقليدية والمتجددة ومجالات استخدام الخلايا الشمسية وطاقة الرياح.",
-              "homework": "تحضير تقرير مختصر عن أنواع الخلايا الشمسية للأسبوع القادم",
-              "link": ""
+              "id": "log_1796580697510",
+              "date": "2026-12-06",
+              "dayName": "الأحد",
+              "topic": "المحاضرة الأولى - ربط المقاومة (توالي / توازي)",
+              "summary": "أخذنا شلون نحل الربط إذا جان توالي أو توازي أو ربط مختلط يعني يجي توازي و توالي بنفس الدائرة..\nشلون نوحد الربط وشلون نطلع RT المقاومة الكلية\nملزمة الحقيبة التعليمية من 19 إلى 25",
+              "homework": "لا يوجد",
+              "link": "https://www.mediafire.com/file/4h8ljngnnfc9n62/الحقيبة_التعليمية_لمادة_الدوائر_الكهربائية_والقياسات(1).pdf/file"
             }
           ]
+        },
+        "sub_1796579961552": {
+          "name": "دوائر كهربائية مستمرة (عملي)",
+          "teacher": "م.م. أميرة / م.م. كرار / م.م. حسين",
+          "resources": [],
+          "dailyLogs": []
         }
       },
-      "announcements": [
+      "announcements": [],
+      "exams": [
         {
-          "id": "ann_1",
-          "date": "2026-11-30",
-          "title": "أهلاً بطلبة المرحلة الأولى",
-          "body": "سيتم تحديث هذه الصفحة يومياً بالمحاضرات المشروحة ومواعيد الامتحانات الشهرية."
+          "id": "ex_1796580832560",
+          "subName": "دوائر كهربائية مستمرة (نظري)",
+          "type": "كوز (امتحان يومي)",
+          "date": "2026-12-13",
+          "notes": "ص19-ص25 ربط المقاومة  (ربط توالي + ربط توازي + ربط مختلط)"
         }
       ],
-      "exams": [],
       "schedule": []
     },
     "course2": {
@@ -43,15 +57,45 @@
     }
   },
   "stage2": {
-    "course1": { "subjects": {}, "announcements": [], "exams": [], "schedule": [] },
-    "course2": { "subjects": {}, "announcements": [], "exams": [], "schedule": [] }
+    "course1": {
+      "subjects": {},
+      "announcements": [],
+      "exams": [],
+      "schedule": []
+    },
+    "course2": {
+      "subjects": {},
+      "announcements": [],
+      "exams": [],
+      "schedule": []
+    }
   },
   "stage3": {
-    "course1": { "subjects": {}, "announcements": [], "exams": [], "schedule": [] },
-    "course2": { "subjects": {}, "announcements": [], "exams": [], "schedule": [] }
+    "course1": {
+      "subjects": {},
+      "announcements": [],
+      "exams": [],
+      "schedule": []
+    },
+    "course2": {
+      "subjects": {},
+      "announcements": [],
+      "exams": [],
+      "schedule": []
+    }
   },
   "stage4": {
-    "course1": { "subjects": {}, "announcements": [], "exams": [], "schedule": [] },
-    "course2": { "subjects": {}, "announcements": [], "exams": [], "schedule": [] }
+    "course1": {
+      "subjects": {},
+      "announcements": [],
+      "exams": [],
+      "schedule": []
+    },
+    "course2": {
+      "subjects": {},
+      "announcements": [],
+      "exams": [],
+      "schedule": []
+    }
   }
 }
